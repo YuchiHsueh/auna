@@ -1,0 +1,119 @@
+en:
+  roles:
+    owner: Owner
+    admin: Admin
+    staff: Staff
+    customer: Customer
+  layout:
+    main_nav: Main navigation
+    language: Language
+    sign_in: Sign in
+    sign_up: Sign up
+    admin: Admin
+    sign_out: Sign out
+  home:
+    show:
+      title: Home
+      welcome: "Welcome to %{account}"
+      subtitle: Reserve your spot, see the open spots and manage your bookings.
+      signed_in_as: "Signed in as %{name} (%{role})."
+    platform:
+      title: Platform
+      tagline: Hourly bookings for your business.
+      hint: Visit your business's address to continue.
+  sessions:
+    rate_limited: Too many attempts. Try again later.
+    invalid_credentials: Incorrect email or password.
+    signed_out: You have been signed out.
+    new:
+      title: Sign in
+      email: Email address
+      password: Password
+      submit: Sign in
+      forgot: Forgot your password?
+      no_account: Create an account
+  registrations:
+    created: "Welcome, %{name}!"
+    new:
+      title: Create account
+      subtitle: "Sign up to book at %{account}."
+      first_name: First name
+      last_name: Last name
+      email: Email address
+      phone: Phone
+      dni: ID number (DNI)
+      password: Password
+      password_hint: At least 8 characters.
+      password_confirmation: Confirm password
+      submit: Create account
+      have_account: Already have an account? Sign in
+  passwords:
+    instructions_sent: If that email exists, we sent password reset instructions.
+    updated: Your password has been updated.
+    mismatch: Passwords did not match.
+    invalid_token: The password reset link is invalid or has expired.
+    new:
+      title: Forgot your password?
+      email: Email address
+      submit: Email reset instructions
+    edit:
+      title: Update your password
+      password: New password
+      password_confirmation: Confirm new password
+      submit: Save
+  passwords_mailer:
+    reset:
+      subject: "Reset your password at %{account}"
+      intro: "We received a request to reset your password at %{account}."
+      link: Reset password
+      expires: "This link will expire in %{time}."
+  authorization:
+    forbidden: You are not allowed to view that page.
+  event_kinds:
+    open_play: Open play
+    tournament: Tournament
+    special_class: Special class
+  admin:
+    units:
+      index:
+        title: Units
+        subtitle: Courts, seats or tables that are booked by the hour.
+        new: New unit
+        empty: There are no units yet.
+        inactive: Inactive
+        edit: Edit
+        capacity:
+          one: "%{count} person"
+          other: "%{count} people"
+        slot: "%{minutes}-minute slots"
+      new:
+        title: New unit
+        needs_setup: You need at least one location and one unit type first.
+      edit:
+        title: "Edit %{name}"
+      create:
+        created: "%{name} was created."
+      update:
+        updated: "%{name} was updated."
+      form:
+        capacity_hint: Leave blank to use the unit type's value.
+        slot_default: Use the unit type's value
+        active: Available for booking
+        cancel: Cancel
+  google:
+    continue: Continue with Google
+    or: or
+    signed_in: You signed in with Google.
+    unavailable: Google sign-in is not available right now.
+    cancelled: You cancelled Google sign-in.
+    failed: We could not sign you in with Google. Please try again.
+    unverified: Your Google email is not verified, so we cannot use it.
+  profiles:
+    complete_to_continue: Complete your details so you can book.
+    edit:
+      title: Your details
+      subtitle: We use them for your bookings and to contact you.
+      email: Email address
+      submit: Save
+    update:
+      updated: Your details were updated.

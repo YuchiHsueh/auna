@@ -1,0 +1,14 @@
+<% content_for :title, t(".title") %>
+
+<div class="mx-auto w-full max-w-md">
+  <h1 class="text-3xl font-bold tracking-tight"><%= t(".title") %></h1>
+
+  <%= form_with url: passwords_path, class: "mt-6 space-y-5" do |form| %>
+    <div>
+      <%= form.label :email_address, t(".email"), class: "mb-1 block text-sm font-medium" %>
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", value: params[:email_address], class: input_classes %>
+    </div>
+
+    <%= form.submit t(".submit"), class: button_classes %>
+  <% end %>
+</div>

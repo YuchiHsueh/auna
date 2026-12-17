@@ -1,0 +1,13 @@
+<%# The player's data a manager needs to decide: who they are and how to reach them. %>
+<% user = registration.user %>
+<div class="min-w-0">
+  <p class="font-semibold"><%= user.full_name %></p>
+  <dl class="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-sm text-slate-700">
+    <dt class="text-slate-500"><%= t("admin.registrations.player.email") %></dt>
+    <dd class="truncate"><%= mail_to user.email_address, user.email_address, class: "underline hover:no-underline" %></dd>
+    <dt class="text-slate-500"><%= t("admin.registrations.player.phone") %></dt>
+    <dd><%= user.phone.present? ? link_to(user.phone, "tel:#{user.phone}", class: "underline hover:no-underline") : "—" %></dd>
+    <dt class="text-slate-500"><%= t("admin.registrations.player.dni") %></dt>
+    <dd><%= user.dni.presence || "—" %></dd>
+  </dl>
+</div>

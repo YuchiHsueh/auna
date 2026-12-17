@@ -1,0 +1,6 @@
+<% content_for :title, t(".title", name: @unit.name) %>
+
+<div class="mx-auto w-full max-w-lg">
+  <h1 class="text-3xl font-bold tracking-tight"><%= t(".title", name: @unit.name) %></h1>
+  <%= render "form", unit: @unit %>
+</div>

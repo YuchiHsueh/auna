@@ -1,0 +1,23 @@
+<%# Approve / reject / remove. Approving is disabled when the event has no room for the request. %>
+<% event = registration.event %>
+<div class="flex flex-col gap-2 sm:items-end">
+  <% if registration.pending? %>
+    <% fits = event.spots_left >= registration.spots %>
+    <%= button_to t("admin.registrations.actions.approve"), approve_admin_registration_path(registration, tab: tab), method: :post,
+          disabled: !fits, class: "#{button_classes} #{'opacity-50 cursor-not-allowed' unless fits}" %>
+    <% unless fits %>
+      <p class="text-xs text-orange-800"><%= t("admin.registrations.actions.no_room", left: event.spots_left, needed: registration.spots) %></p>
+    <% end %>
+    <details class="w-full sm:w-64">
+      <summary class="cursor-pointer text-sm underline hover:no-underline sm:text-right"><%= t("admin.registrations.actions.reject") %></summary>
+      <%= form_with url: reject_admin_registration_path(registration, tab: tab), class: "mt-2 space-y-2" do |form| %>
+        <%= form.text_area :note, rows: 2, maxlength: 500, placeholder: t("admin.registrations.actions.note_placeholder"), class: input_classes %>
+        <%= form.submit t("admin.registrations.actions.confirm_reject"), class: "w-full rounded-lg border border-red-300 px-3 py-2 text-sm font-medium text-red-800 hover:bg-red-50 cursor-pointer" %>
+      <% end %>
+    </details>
+  <% elsif registration.confirmed? %>
+    <%= button_to t("admin.registrations.actions.remove"), cancel_admin_registration_path(registration, tab: tab), method: :post,
+          data: { turbo_confirm: t("admin.registrations.actions.remove_confirm", name: registration.user.full_name) },
+          class: "text-sm underline hover:no-underline cursor-pointer" %>
+  <% end %>
+</div>

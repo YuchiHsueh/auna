@@ -1,0 +1,6 @@
+<ul>
+  <li><strong><%= event.title %></strong></li>
+  <li><%= event_when(event, zone) %></li>
+  <li><%= event.location.name %><%= ", #{event.location.address}" if event.location.address.present? %></li>
+  <li><%= t("registrations_mailer.spots", count: registration.spots) %></li>
+</ul>

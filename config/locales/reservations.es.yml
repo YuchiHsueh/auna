@@ -1,0 +1,170 @@
+es:
+  layout:
+    events: Eventos
+    my_reservations: Mis reservas
+    requests: Solicitudes
+    admin_events: Gestión de eventos
+    units: Unidades
+    pending_count:
+      one: "%{count} solicitud pendiente"
+      other: "%{count} solicitudes pendientes"
+  home:
+    show:
+      browse_events: Ver eventos
+  registrations:
+    statuses:
+      pending: Pendiente de aprobación
+      waitlisted: En lista de espera
+      confirmed: Confirmada
+      rejected: No aprobada
+      cancelled: Cancelada
+  events:
+    index:
+      title: Próximos eventos
+      subtitle: Elige un evento y solicita tu lugar. El club confirma tu reserva.
+      empty: Por ahora no hay eventos publicados.
+      spots_left:
+        one: "%{count} lugar disponible"
+        other: "%{count} lugares disponibles"
+      full: Completo · lista de espera
+      teams_soon: Inscripción de equipos próximamente
+    show:
+      back: ← Todos los eventos
+      capacity: "Capacidad: %{total} lugares · disponibles: %{left}"
+      teams_soon: Las inscripciones a torneos (por equipos) estarán disponibles pronto.
+      sign_in_title: Inicia sesión para reservar
+      sign_in_hint: Necesitas una cuenta para solicitar un lugar.
+      your_request:
+        one: "Solicitaste %{count} lugar."
+        other: "Solicitaste %{count} lugares."
+      waitlist_hint: "El evento está completo. Estás en la lista de espera (posición %{position}). Si se libera un lugar, el club podrá aprobar tu solicitud."
+      pending_hint: El club revisará tu solicitud y te avisaremos por correo cuando la apruebe.
+      confirmed_hint: Tu lugar está confirmado. Te enviamos los detalles por correo.
+      cancel: Cancelar mi solicitud
+      cancel_confirm: ¿Seguro que quieres cancelar?
+      too_late: Ya pasó el plazo para cancelar. Comunícate con el club.
+      reserve_title: Solicita tu lugar
+      join_waitlist_title: Unirme a la lista de espera
+      approval_notice: Tu lugar no queda reservado hasta que el club apruebe la solicitud.
+      spots: Lugares
+      spots_option:
+        one: "%{count} lugar"
+        other: "%{count} lugares"
+      reserve: Solicitar lugar
+      join_waitlist: Unirme a la lista de espera
+      closed: Las solicitudes para este evento están cerradas.
+  reservations:
+    create:
+      requested: Recibimos tu solicitud. El club la revisará y te avisaremos por correo.
+      already: Ya tienes una solicitud para este evento.
+    destroy:
+      cancelled: "Cancelaste tu lugar en %{event}."
+      too_late: Ya pasó el plazo para cancelar. Comunícate con el club.
+    index:
+      title: Mis reservas
+      empty: Todavía no tienes reservas.
+      browse: Ver eventos
+      upcoming: Próximas
+      past: Anteriores
+      spots:
+        one: "%{count} lugar"
+        other: "%{count} lugares"
+      note: "Nota del club: %{note}"
+      cancel: Cancelar
+      cancel_confirm: ¿Seguro que quieres cancelar?
+  admin:
+    registrations:
+      index:
+        title: Solicitudes
+        subtitle: Aprueba o rechaza las solicitudes de lugar. Nada se confirma hasta que lo apruebes.
+        tabs:
+          pending: Pendientes
+          confirmed: Aprobadas
+          closed: Cerradas
+        empty:
+          pending: No hay solicitudes pendientes.
+          confirmed: No hay reservas aprobadas en eventos próximos.
+          closed: No hay solicitudes rechazadas ni canceladas.
+        event_spots: "Confirmados: %{confirmed} de %{total} · disponibles: %{left}"
+      player:
+        email: Correo
+        phone: Teléfono
+        dni: DNI
+      row:
+        spots:
+          one: "%{count} lugar"
+          other: "%{count} lugares"
+        requested: "solicitada %{when}"
+        position: "en cola: #%{position}"
+        note: "Nota: %{note}"
+        decided_by: "Decidido por %{name}"
+      actions:
+        approve: Aprobar
+        reject: Rechazar
+        confirm_reject: Rechazar solicitud
+        note_placeholder: Motivo (opcional, se envía al jugador)
+        no_room: "Sin cupo: quedan %{left}, pide %{needed}."
+        remove: Quitar del evento
+        remove_confirm: "¿Quitar a %{name} del evento?"
+      approve:
+        approved: "Aprobaste a %{name}. Le enviamos la confirmación."
+        not_enough_spots: No hay lugares suficientes para aprobar esta solicitud.
+        unavailable: Esta solicitud ya no se puede aprobar.
+      reject:
+        rejected: "Rechazaste la solicitud de %{name}."
+        unavailable: Esta solicitud ya no se puede rechazar.
+      cancel:
+        cancelled: "%{name} ya no está en el evento."
+        unavailable: Esta reserva ya no se puede quitar.
+    events:
+      statuses:
+        draft: Borrador
+        published: Publicado
+        cancelled: Cancelado
+      index:
+        title: Eventos
+        subtitle: Eventos próximos y quién está inscrito.
+        empty: No hay eventos próximos.
+        confirmed:
+          one: "%{count} confirmado"
+          other: "%{count} confirmados"
+        pending:
+          one: "%{count} pendiente"
+          other: "%{count} pendientes"
+      show:
+        back: ← Eventos
+        none: Nadie por aquí.
+        sections:
+          confirmed: Confirmados
+          pending: Pendientes de aprobación
+          closed: Rechazados y cancelados
+  registrations_mailer:
+    greeting: "Hola %{name},"
+    my_reservations: Ver mis reservas
+    spots:
+      one: "%{count} lugar"
+      other: "%{count} lugares"
+    requested:
+      subject: "Recibimos tu solicitud para %{event}"
+      intro: "Recibimos tu solicitud para %{event}. El club la revisará y te avisaremos cuando la apruebe. Hasta entonces tu lugar no está reservado."
+      waitlist: El evento está completo, así que quedas en la lista de espera.
+    approved:
+      subject: "Tu lugar en %{event} está confirmado"
+      intro: "¡Buenas noticias! El club aprobó tu solicitud para %{event}. Adjuntamos la invitación para tu calendario."
+    rejected:
+      subject: "Tu solicitud para %{event}"
+      intro: "Lamentablemente el club no pudo aprobar tu solicitud para %{event}."
+      note: "Mensaje del club: %{note}"
+    removed_by_club:
+      subject: "Tu reserva en %{event} fue cancelada"
+      intro: "El club canceló tu lugar en %{event}. Si tienes dudas, comunícate con el club."
+  activerecord:
+    attributes:
+      registration:
+        spots: Lugares
+    errors:
+      models:
+        registration:
+          attributes:
+            base:
+              event_not_open: Este evento ya no acepta solicitudes.

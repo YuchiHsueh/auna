@@ -1,0 +1,106 @@
+es:
+  allocation_kinds:
+    event: Evento
+    rental: Alquiler
+    maintenance: Mantenimiento
+  admin:
+    events:
+      index:
+        new: Nuevo evento
+      new:
+        title: Nuevo evento
+        subtitle: Guárdalo como borrador o publícalo. Al publicar se bloquean las unidades elegidas.
+        needs_units: Primero necesitas al menos una sede y una unidad.
+      edit:
+        title: "Editar %{title}"
+      create:
+        saved_draft: Guardaste el borrador. Las unidades no se bloquean hasta que lo publiques.
+      update:
+        updated: Los cambios se guardaron.
+        cancelled_locked: Un evento cancelado no se puede editar.
+      publish:
+        published: Evento publicado. Las unidades quedaron bloqueadas y ya se pueden solicitar lugares.
+        unavailable: "No se pudo publicar: ya están ocupadas %{conflicts}."
+        no_units: Elige al menos una unidad antes de publicar.
+        not_draft: Este evento ya no es un borrador.
+      cancel:
+        not_published: Solo se pueden cancelar eventos publicados.
+        cancelled:
+          zero: Evento cancelado. Las unidades quedaron libres.
+          one: Evento cancelado. Las unidades quedaron libres y avisamos por correo a 1 persona.
+          other: "Evento cancelado. Las unidades quedaron libres y avisamos por correo a %{count} personas."
+      destroy:
+        only_drafts: Solo se pueden eliminar borradores. Cancela el evento para avisar a los jugadores.
+        deleted: "Eliminaste el borrador «%{title}»."
+      show:
+        publish: Publicar
+        edit: Editar
+        cancel_event: Cancelar evento
+        cancel_confirm:
+          zero: ¿Cancelar este evento? Las unidades quedarán libres.
+          one: ¿Cancelar este evento? Se cancelará la reserva de 1 persona y se le avisará por correo.
+          other: "¿Cancelar este evento? Se cancelarán las reservas de %{count} personas y se les avisará por correo."
+        delete: Eliminar borrador
+        delete_confirm: ¿Eliminar este borrador?
+        draft_notice: Es un borrador. No bloquea unidades ni acepta solicitudes hasta que lo publiques.
+        draft_conflicts: "Ahora mismo ya están ocupadas en ese horario: %{units}. No podrás publicar hasta liberarlas o cambiar el horario."
+        units: Unidades
+        no_units: Sin unidades.
+        allocation_states:
+          planned: planeada
+          locked: bloqueada
+        details: Detalles
+        host: Responsable
+        registration_opens: Solicitudes desde
+        registration_closes: Solicitudes hasta
+        cancel_until: Cancelación gratuita hasta
+        always: desde que se publica
+        until_start: el inicio del evento
+      form:
+        basics: Datos del evento
+        published_locked: Este evento ya está publicado. El horario, la sede y las unidades no se pueden cambiar; para moverlo, cancélalo y crea uno nuevo.
+        no_host: Sin responsable
+        host_hint: Instructor u organizador (personal del club).
+        when_where: Cuándo y dónde
+        time_zone_hint: "Horas en la zona horaria del negocio (%{zone})."
+        units: Unidades
+        units_hint: Las unidades que ocupa el evento. Deben empezar a la hora de su bloque.
+        spots_rules: Lugares y reglas
+        capacity_hint: Déjalo vacío para usar la suma de la capacidad de las unidades.
+        window_hint: Vacío = se puede solicitar desde que se publica hasta el inicio del evento.
+        cancel_hint: Vacío = los jugadores confirmados pueden cancelar hasta el inicio del evento.
+        publish: Publicar evento
+        save_draft: Guardar borrador
+        save_changes: Guardar cambios
+        cancel: Volver
+  registrations_mailer:
+    event_cancelled:
+      subject: "Se canceló %{event}"
+      intro: "El club canceló %{event}, así que tu lugar quedó cancelado. Lamentamos las molestias."
+  activerecord:
+    attributes:
+      event:
+        kind: Tipo
+        title: Título
+        description: Descripción
+        host_id: Responsable
+        location_id: Sede
+        starts_at: Inicio
+        ends_at: Fin
+        capacity_override: Capacidad
+        registration_opens_at: Solicitudes desde
+        registration_closes_at: Solicitudes hasta
+        cancel_until: Cancelación hasta
+        planned_unit_ids: Unidades
+    errors:
+      models:
+        event:
+          attributes:
+            starts_at:
+              in_the_past: no puede estar en el pasado
+            planned_unit_ids:
+              blank: elige al menos una unidad
+              invalid: incluye una unidad que no existe o no está activa
+              wrong_location: deben ser de la sede elegida
+            host:
+              invalid: debe ser parte del personal del club

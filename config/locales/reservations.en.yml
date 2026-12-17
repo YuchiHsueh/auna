@@ -1,0 +1,170 @@
+en:
+  layout:
+    events: Events
+    my_reservations: My reservations
+    requests: Requests
+    admin_events: Manage events
+    units: Units
+    pending_count:
+      one: "%{count} pending request"
+      other: "%{count} pending requests"
+  home:
+    show:
+      browse_events: Browse events
+  registrations:
+    statuses:
+      pending: Awaiting approval
+      waitlisted: On the waitlist
+      confirmed: Confirmed
+      rejected: Not approved
+      cancelled: Cancelled
+  events:
+    index:
+      title: Upcoming events
+      subtitle: Pick an event and request your spot. The club confirms your booking.
+      empty: There are no published events right now.
+      spots_left:
+        one: "%{count} spot left"
+        other: "%{count} spots left"
+      full: Full · waitlist
+      teams_soon: Team registration coming soon
+    show:
+      back: ← All events
+      capacity: "Capacity: %{total} spots · available: %{left}"
+      teams_soon: Tournament (team) registration will be available soon.
+      sign_in_title: Sign in to reserve
+      sign_in_hint: You need an account to request a spot.
+      your_request:
+        one: "You requested %{count} spot."
+        other: "You requested %{count} spots."
+      waitlist_hint: "The event is full. You are on the waitlist (position %{position}). If a spot opens up, the club can approve your request."
+      pending_hint: The club will review your request and we will email you when it is approved.
+      confirmed_hint: Your spot is confirmed. We emailed you the details.
+      cancel: Cancel my request
+      cancel_confirm: Are you sure you want to cancel?
+      too_late: The cancellation deadline has passed. Please contact the club.
+      reserve_title: Request your spot
+      join_waitlist_title: Join the waitlist
+      approval_notice: Your spot is not reserved until the club approves the request.
+      spots: Spots
+      spots_option:
+        one: "%{count} spot"
+        other: "%{count} spots"
+      reserve: Request spot
+      join_waitlist: Join the waitlist
+      closed: Requests for this event are closed.
+  reservations:
+    create:
+      requested: We received your request. The club will review it and we will email you.
+      already: You already have a request for this event.
+    destroy:
+      cancelled: "You cancelled your spot in %{event}."
+      too_late: The cancellation deadline has passed. Please contact the club.
+    index:
+      title: My reservations
+      empty: You have no reservations yet.
+      browse: Browse events
+      upcoming: Upcoming
+      past: Past
+      spots:
+        one: "%{count} spot"
+        other: "%{count} spots"
+      note: "Note from the club: %{note}"
+      cancel: Cancel
+      cancel_confirm: Are you sure you want to cancel?
+  admin:
+    registrations:
+      index:
+        title: Requests
+        subtitle: Approve or reject spot requests. Nothing is confirmed until you approve it.
+        tabs:
+          pending: Pending
+          confirmed: Approved
+          closed: Closed
+        empty:
+          pending: There are no pending requests.
+          confirmed: There are no approved bookings in upcoming events.
+          closed: There are no rejected or cancelled requests.
+        event_spots: "Confirmed: %{confirmed} of %{total} · available: %{left}"
+      player:
+        email: Email
+        phone: Phone
+        dni: ID (DNI)
+      row:
+        spots:
+          one: "%{count} spot"
+          other: "%{count} spots"
+        requested: "requested %{when}"
+        position: "queue: #%{position}"
+        note: "Note: %{note}"
+        decided_by: "Decided by %{name}"
+      actions:
+        approve: Approve
+        reject: Reject
+        confirm_reject: Reject request
+        note_placeholder: Reason (optional, sent to the player)
+        no_room: "No room: %{left} left, needs %{needed}."
+        remove: Remove from event
+        remove_confirm: "Remove %{name} from the event?"
+      approve:
+        approved: "You approved %{name}. We sent the confirmation."
+        not_enough_spots: There are not enough spots to approve this request.
+        unavailable: This request can no longer be approved.
+      reject:
+        rejected: "You rejected %{name}'s request."
+        unavailable: This request can no longer be rejected.
+      cancel:
+        cancelled: "%{name} is no longer in the event."
+        unavailable: This booking can no longer be removed.
+    events:
+      statuses:
+        draft: Draft
+        published: Published
+        cancelled: Cancelled
+      index:
+        title: Events
+        subtitle: Upcoming events and who is signed up.
+        empty: There are no upcoming events.
+        confirmed:
+          one: "%{count} confirmed"
+          other: "%{count} confirmed"
+        pending:
+          one: "%{count} pending"
+          other: "%{count} pending"
+      show:
+        back: ← Events
+        none: Nobody here.
+        sections:
+          confirmed: Confirmed
+          pending: Awaiting approval
+          closed: Rejected and cancelled
+  registrations_mailer:
+    greeting: "Hi %{name},"
+    my_reservations: View my reservations
+    spots:
+      one: "%{count} spot"
+      other: "%{count} spots"
+    requested:
+      subject: "We received your request for %{event}"
+      intro: "We received your request for %{event}. The club will review it and let you know when it is approved. Until then your spot is not reserved."
+      waitlist: The event is full, so you are on the waitlist.
+    approved:
+      subject: "Your spot in %{event} is confirmed"
+      intro: "Good news! The club approved your request for %{event}. A calendar invite is attached."
+    rejected:
+      subject: "Your request for %{event}"
+      intro: "Unfortunately the club could not approve your request for %{event}."
+      note: "Message from the club: %{note}"
+    removed_by_club:
+      subject: "Your booking in %{event} was cancelled"
+      intro: "The club cancelled your spot in %{event}. If you have questions, please contact the club."
+  activerecord:
+    attributes:
+      registration:
+        spots: Spots
+    errors:
+      models:
+        registration:
+          attributes:
+            base:
+              event_not_open: This event is no longer accepting requests.

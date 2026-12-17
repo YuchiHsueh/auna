@@ -1,0 +1,35 @@
+court_1:
+  account: padel
+  location: padel_main
+  unit_type: padel_court
+  name: Court 1
+  capacity: 4
+  slot_minutes: 60
+  position: 1
+
+court_2:
+  account: padel
+  location: padel_main
+  unit_type: padel_court
+  name: Court 2
+  capacity: 4
+  slot_minutes: 60
+  position: 2
+
+tennis_1:
+  account: padel
+  location: padel_main
+  unit_type: tennis_court
+  name: Tennis 1
+  capacity: 2
+  slot_minutes: 60
+  position: 3
+
+chair_1:
+  account: barber
+  location: barber_main
+  unit_type: barber_chair
+  name: Chair 1
+  capacity: 1
+  slot_minutes: 30
+  position: 1

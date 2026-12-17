@@ -1,0 +1,11 @@
+padel:
+  name: Padel Club
+  subdomain: padelclub
+  time_zone: America/Mexico_City
+  locale: es
+
+barber:
+  name: Barber Shop
+  subdomain: barbershop
+  time_zone: UTC
+  locale: en

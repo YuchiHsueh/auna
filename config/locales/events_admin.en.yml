@@ -1,0 +1,106 @@
+en:
+  allocation_kinds:
+    event: Event
+    rental: Rental
+    maintenance: Maintenance
+  admin:
+    events:
+      index:
+        new: New event
+      new:
+        title: New event
+        subtitle: Save it as a draft or publish it. Publishing locks the units you picked.
+        needs_units: You need at least one location and one unit first.
+      edit:
+        title: "Edit %{title}"
+      create:
+        saved_draft: Draft saved. The units are not locked until you publish.
+      update:
+        updated: Changes saved.
+        cancelled_locked: A cancelled event cannot be edited.
+      publish:
+        published: Event published. The units are locked and players can now request spots.
+        unavailable: "Could not publish: already taken: %{conflicts}."
+        no_units: Pick at least one unit before publishing.
+        not_draft: This event is no longer a draft.
+      cancel:
+        not_published: Only published events can be cancelled.
+        cancelled:
+          zero: Event cancelled. The units are free again.
+          one: Event cancelled. The units are free again and we emailed 1 person.
+          other: "Event cancelled. The units are free again and we emailed %{count} people."
+      destroy:
+        only_drafts: Only drafts can be deleted. Cancel the event to notify players.
+        deleted: "Draft “%{title}” deleted."
+      show:
+        publish: Publish
+        edit: Edit
+        cancel_event: Cancel event
+        cancel_confirm:
+          zero: Cancel this event? The units will be freed.
+          one: Cancel this event? 1 person's booking will be cancelled and they will be emailed.
+          other: "Cancel this event? %{count} people's bookings will be cancelled and they will be emailed."
+        delete: Delete draft
+        delete_confirm: Delete this draft?
+        draft_notice: This is a draft. It does not lock units or accept requests until you publish it.
+        draft_conflicts: "Already taken at that time right now: %{units}. You will not be able to publish until they are freed or you change the time."
+        units: Units
+        no_units: No units.
+        allocation_states:
+          planned: planned
+          locked: locked
+        details: Details
+        host: Host
+        registration_opens: Requests from
+        registration_closes: Requests until
+        cancel_until: Free cancellation until
+        always: once published
+        until_start: the event start
+      form:
+        basics: Event details
+        published_locked: This event is published. Its time, location and units cannot be changed; to move it, cancel it and create a new one.
+        no_host: No host
+        host_hint: Instructor or organizer (club staff).
+        when_where: When and where
+        time_zone_hint: "Times are in the business's time zone (%{zone})."
+        units: Units
+        units_hint: The units the event takes up. Times must start on each unit's slot boundary.
+        spots_rules: Spots and rules
+        capacity_hint: Leave blank to use the total capacity of the units.
+        window_hint: Blank = requests open once published and close when the event starts.
+        cancel_hint: Blank = confirmed players can cancel until the event starts.
+        publish: Publish event
+        save_draft: Save draft
+        save_changes: Save changes
+        cancel: Back
+  registrations_mailer:
+    event_cancelled:
+      subject: "%{event} was cancelled"
+      intro: "The club cancelled %{event}, so your spot is cancelled. We are sorry for the inconvenience."
+  activerecord:
+    attributes:
+      event:
+        kind: Type
+        title: Title
+        description: Description
+        host_id: Host
+        location_id: Location
+        starts_at: Starts
+        ends_at: Ends
+        capacity_override: Capacity
+        registration_opens_at: Requests from
+        registration_closes_at: Requests until
+        cancel_until: Cancel until
+        planned_unit_ids: Units
+    errors:
+      models:
+        event:
+          attributes:
+            starts_at:
+              in_the_past: cannot be in the past
+            planned_unit_ids:
+              blank: pick at least one unit
+              invalid: includes a unit that does not exist or is inactive
+              wrong_location: must belong to the chosen location
+            host:
+              invalid: must be club staff

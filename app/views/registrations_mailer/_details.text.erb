@@ -1,0 +1,4 @@
+<%= event.title %>
+<%= event_when(event, zone) %>
+<%= event.location.name %><%= ", #{event.location.address}" if event.location.address.present? %>
+<%= t("registrations_mailer.spots", count: registration.spots) %>

@@ -1,0 +1,17 @@
+padel_court:
+  account: padel
+  name: Padel court
+  default_capacity: 4
+  slot_minutes: 60
+
+tennis_court:
+  account: padel
+  name: Tennis court
+  default_capacity: 2
+  slot_minutes: 60
+
+barber_chair:
+  account: barber
+  name: Chair
+  default_capacity: 1
+  slot_minutes: 30

@@ -1,0 +1,20 @@
+<li class="flex flex-col gap-4 px-4 py-4 sm:flex-row sm:items-start sm:justify-between">
+  <div class="flex-1">
+    <%= render "admin/registrations/player", registration: registration %>
+    <p class="mt-3 flex flex-wrap items-center gap-2 text-sm text-slate-600">
+      <%= registration_badge(registration) %>
+      <span><%= t("admin.registrations.row.spots", count: registration.spots) %></span>
+      <span>· <%= t("admin.registrations.row.requested", when: l(registration.created_at.in_time_zone(current_account.time_zone), format: :short)) %></span>
+      <% if registration.pending? %>
+        <span>· <%= t("admin.registrations.row.position", position: registration.queue_position) %></span>
+      <% end %>
+    </p>
+    <% if registration.decision_note.present? %>
+      <p class="mt-1 text-sm text-slate-600"><%= t("admin.registrations.row.note", note: registration.decision_note) %></p>
+    <% end %>
+    <% if registration.decided_by && !registration.pending? %>
+      <p class="mt-1 text-xs text-slate-500"><%= t("admin.registrations.row.decided_by", name: registration.decided_by.full_name) %></p>
+    <% end %>
+  </div>
+  <%= render "admin/registrations/actions", registration: registration, tab: tab %>
+</li>

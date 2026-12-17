@@ -1,0 +1,45 @@
+en:
+  activerecord:
+    models:
+      location: Location
+      unit_type: Unit type
+      unit: Unit
+      event: Event
+      allocation: Allocation
+      registration: Registration
+    attributes:
+      user:
+        first_name: First name
+        last_name: Last name
+        phone: Phone
+        dni: ID number (DNI)
+      unit:
+        name: Name
+        location_id: Location
+        unit_type_id: Unit type
+        capacity: Capacity (people)
+        slot_minutes: Slot length
+        position: Order
+        active: Active
+    errors:
+      models:
+        allocation:
+          attributes:
+            starts_at:
+              not_on_grid: "must start on a %{slot_minutes}-minute slot"
+            ends_at:
+              not_on_grid: "must last a multiple of %{slot_minutes} minutes"
+            base:
+              unit_unavailable: "%{unit} is already taken at that time"
+        event:
+          attributes:
+            registration_closes_at:
+              on_or_before_start: must be before the event starts
+            cancel_until:
+              on_or_before_start: must be before the event starts
+            starts_at:
+              frozen: cannot be changed once the event is published
+            ends_at:
+              frozen: cannot be changed once the event is published
+            location:
+              frozen: cannot be changed once the event is published

@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "auna",
+      "runtimeExecutable": "/bin/bash",
+      "runtimeArgs": ["-c", "cd /Users/benitohsueh/Desktop/auna && exec /Users/benitohsueh/.rbenv/versions/3.4.10/bin/bundle exec rails server -p 3000 -b 127.0.0.1"],
+      "port": 3000,
+      "url": "http://padelclub.localhost:3000"
+    }
+  ]
+}

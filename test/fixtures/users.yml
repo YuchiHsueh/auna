@@ -1,0 +1,63 @@
+<% password_digest = BCrypt::Password.create("password123", cost: 4) %>
+
+padel_owner:
+  account: padel
+  first_name: Ana
+  last_name: Owner
+  email_address: owner@padel.test
+  phone: "+51999000001"
+  dni: "10000001"
+  password_digest: <%= password_digest %>
+  role: owner
+  email_verified_at: 2026-01-01 00:00:00
+
+# Registered with a password, email never verified.
+padel_customer:
+  account: padel
+  first_name: Luis
+  last_name: Player
+  email_address: luis@example.com
+  phone: "+51999000002"
+  dni: "10000002"
+  password_digest: <%= password_digest %>
+  role: customer
+
+# Signed up with Google: no last name, phone or DNI yet.
+padel_incomplete:
+  account: padel
+  first_name: Gala
+  email_address: gala@example.com
+  password_digest: <%= password_digest %>
+  role: customer
+  email_verified_at: 2026-01-01 00:00:00
+
+barber_owner:
+  account: barber
+  first_name: Bruno
+  last_name: Barber
+  email_address: owner@barber.test
+  phone: "+51999000003"
+  dni: "20000001"
+  password_digest: <%= password_digest %>
+  role: owner
+
+# Same person, separate logins at two businesses.
+padel_shared:
+  account: padel
+  first_name: Sam
+  last_name: Shared
+  email_address: shared@example.com
+  phone: "+51999000004"
+  dni: "10000004"
+  password_digest: <%= password_digest %>
+  role: customer
+
+barber_shared:
+  account: barber
+  first_name: Sam
+  last_name: Shared
+  email_address: shared@example.com
+  phone: "+51999000004"
+  dni: "20000004"
+  password_digest: <%= BCrypt::Password.create("other-password", cost: 4) %>
+  role: customer

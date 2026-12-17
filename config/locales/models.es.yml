@@ -1,0 +1,40 @@
+es:
+  activerecord:
+    models:
+      location: Sede
+      unit_type: Tipo de unidad
+      unit: Unidad
+      event: Evento
+      allocation: Bloqueo
+      registration: Inscripción
+    attributes:
+      unit:
+        name: Nombre
+        location_id: Sede
+        unit_type_id: Tipo de unidad
+        capacity: Capacidad (personas)
+        slot_minutes: Duración del bloque
+        position: Orden
+        active: Activa
+    errors:
+      models:
+        allocation:
+          attributes:
+            starts_at:
+              not_on_grid: "debe empezar en un bloque de %{slot_minutes} minutos"
+            ends_at:
+              not_on_grid: "debe durar un múltiplo de %{slot_minutes} minutos"
+            base:
+              unit_unavailable: "%{unit} ya está ocupada en ese horario"
+        event:
+          attributes:
+            registration_closes_at:
+              on_or_before_start: debe ser antes del inicio del evento
+            cancel_until:
+              on_or_before_start: debe ser antes del inicio del evento
+            starts_at:
+              frozen: no se puede cambiar un evento ya publicado
+            ends_at:
+              frozen: no se puede cambiar un evento ya publicado
+            location:
+              frozen: no se puede cambiar un evento ya publicado

@@ -1,0 +1,8 @@
+<% (0..6).each do |wday| %>
+padel_day_<%= wday %>:
+  account: padel
+  location: padel_main
+  weekday: <%= wday %>
+  opens_at: "08:00"
+  closes_at: "22:00"
+<% end %>

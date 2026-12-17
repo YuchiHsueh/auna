@@ -1,0 +1,9 @@
+<%= t("registrations_mailer.greeting", name: @user.first_name) %>
+
+<%= t("registrations_mailer.event_cancelled.intro", event: @event.title) %>
+
+<%= render "registrations_mailer/details", registration: @registration, event: @event, zone: @zone, formats: [ :text ] %>
+
+<%= t("registrations_mailer.my_reservations") %>: <%= @reservations_url %>
+
+<%= @account.name %>

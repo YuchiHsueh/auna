@@ -1,0 +1,6 @@
+<% content_for :title, t(".title", title: @event.title) %>
+
+<div class="mx-auto w-full max-w-2xl">
+  <h1 class="text-3xl font-bold tracking-tight"><%= t(".title", title: @event.title) %></h1>
+  <%= render "form", event: @event %>
+</div>

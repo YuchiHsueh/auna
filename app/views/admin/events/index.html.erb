@@ -1,0 +1,31 @@
+<% content_for :title, t(".title") %>
+
+<div class="flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-3xl font-bold tracking-tight"><%= t(".title") %></h1>
+  <%= link_to t(".new"), new_admin_event_path, class: button_classes %>
+</div>
+<p class="mt-2 text-slate-600"><%= t(".subtitle") %></p>
+
+<% if @events.empty? %>
+  <p class="mt-8 rounded-lg border border-dashed border-slate-300 bg-white p-6 text-slate-600"><%= t(".empty") %></p>
+<% else %>
+  <ul class="mt-6 divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white">
+    <% @events.each do |event| %>
+      <% counts = @counts[event.id] %>
+      <li>
+        <%= link_to admin_event_path(event), class: "flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3 hover:bg-slate-50" do %>
+          <div>
+            <p class="font-medium"><%= event.title %> <span class="ml-1 text-xs font-normal text-slate-500"><%= t("event_kinds.#{event.kind}") %> · <%= t("admin.events.statuses.#{event.status}") %></span></p>
+            <p class="text-sm text-slate-600"><%= event_when(event) %> · <%= event.location.name %></p>
+          </div>
+          <p class="text-sm">
+            <span class="font-medium text-emerald-800"><%= t(".confirmed", count: counts["confirmed"]) %></span>
+            <% if counts["pending"].positive? %>
+              · <span class="font-medium text-amber-800"><%= t(".pending", count: counts["pending"]) %></span>
+            <% end %>
+          </p>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

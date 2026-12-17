@@ -1,0 +1,138 @@
+es:
+  roles:
+    owner: Propietario
+    admin: Administrador
+    staff: Personal
+    customer: Cliente
+  layout:
+    main_nav: Navegación principal
+    language: Idioma
+    sign_in: Iniciar sesión
+    sign_up: Registrarse
+    admin: Administración
+    sign_out: Cerrar sesión
+  home:
+    show:
+      title: Inicio
+      welcome: "Bienvenido a %{account}"
+      subtitle: Reserva tu lugar, consulta los cupos disponibles y administra tus reservas.
+      signed_in_as: "Sesión iniciada como %{name} (%{role})."
+    platform:
+      title: Plataforma
+      tagline: Reservas por hora para tu negocio.
+      hint: Visita la dirección de tu negocio para continuar.
+  sessions:
+    rate_limited: Demasiados intentos. Inténtalo de nuevo más tarde.
+    invalid_credentials: Correo o contraseña incorrectos.
+    signed_out: Cerraste sesión.
+    new:
+      title: Iniciar sesión
+      email: Correo electrónico
+      password: Contraseña
+      submit: Entrar
+      forgot: ¿Olvidaste tu contraseña?
+      no_account: Crear una cuenta
+  registrations:
+    created: "¡Bienvenido, %{name}!"
+    new:
+      title: Crear cuenta
+      subtitle: "Regístrate para reservar en %{account}."
+      first_name: Nombre
+      last_name: Apellido
+      email: Correo electrónico
+      phone: Teléfono
+      dni: DNI
+      password: Contraseña
+      password_hint: Mínimo 8 caracteres.
+      password_confirmation: Confirmar contraseña
+      submit: Crear cuenta
+      have_account: ¿Ya tienes cuenta? Inicia sesión
+  passwords:
+    instructions_sent: Si el correo existe, te enviamos instrucciones para restablecer tu contraseña.
+    updated: Tu contraseña fue actualizada.
+    mismatch: Las contraseñas no coinciden.
+    invalid_token: El enlace para restablecer la contraseña no es válido o expiró.
+    new:
+      title: ¿Olvidaste tu contraseña?
+      email: Correo electrónico
+      submit: Enviar instrucciones
+    edit:
+      title: Actualiza tu contraseña
+      password: Nueva contraseña
+      password_confirmation: Confirmar nueva contraseña
+      submit: Guardar
+  passwords_mailer:
+    reset:
+      subject: "Restablece tu contraseña en %{account}"
+      intro: "Recibimos una solicitud para restablecer tu contraseña en %{account}."
+      link: Restablecer contraseña
+      expires: "Este enlace vence en %{time}."
+  activerecord:
+    models:
+      user: Usuario
+      account: Negocio
+    attributes:
+      user:
+        first_name: Nombre
+        last_name: Apellido
+        phone: Teléfono
+        dni: DNI
+        email_address: Correo electrónico
+        password: Contraseña
+        password_confirmation: Confirmación de contraseña
+        role: Rol
+      account:
+        name: Nombre
+        subdomain: Subdominio
+        time_zone: Zona horaria
+        locale: Idioma
+  authorization:
+    forbidden: No tienes permiso para ver esa página.
+  event_kinds:
+    open_play: Juego abierto
+    tournament: Torneo
+    special_class: Clase especial
+  admin:
+    units:
+      index:
+        title: Unidades
+        subtitle: Canchas, asientos o mesas que se reservan por horas.
+        new: Nueva unidad
+        empty: Todavía no hay unidades.
+        inactive: Inactiva
+        edit: Editar
+        capacity:
+          one: "%{count} persona"
+          other: "%{count} personas"
+        slot: "bloques de %{minutes} min"
+      new:
+        title: Nueva unidad
+        needs_setup: Primero necesitas al menos una sede y un tipo de unidad.
+      edit:
+        title: "Editar %{name}"
+      create:
+        created: "Se creó %{name}."
+      update:
+        updated: "Se actualizó %{name}."
+      form:
+        capacity_hint: Déjalo vacío para usar el valor del tipo de unidad.
+        slot_default: Usar el valor del tipo de unidad
+        active: Disponible para reservas
+        cancel: Cancelar
+  google:
+    continue: Continuar con Google
+    or: o
+    signed_in: Iniciaste sesión con Google.
+    unavailable: El acceso con Google no está disponible por ahora.
+    cancelled: Cancelaste el acceso con Google.
+    failed: No pudimos iniciar sesión con Google. Inténtalo de nuevo.
+    unverified: Tu correo de Google no está verificado, así que no podemos usarlo.
+  profiles:
+    complete_to_continue: Completa tus datos para poder reservar.
+    edit:
+      title: Tus datos
+      subtitle: Los usamos para tus reservas y para contactarte.
+      email: Correo electrónico
+      submit: Guardar
+    update:
+      updated: Tus datos fueron actualizados.
