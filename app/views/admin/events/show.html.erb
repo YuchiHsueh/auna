@@ -56,7 +56,6 @@
       <dt class="text-slate-500"><%= t(".host") %></dt><dd><%= @event.host&.full_name || "—" %></dd>
       <dt class="text-slate-500"><%= t(".registration_opens") %></dt><dd><%= @event.registration_opens_at ? l(@event.registration_opens_at, format: :short) : t(".always") %></dd>
       <dt class="text-slate-500"><%= t(".registration_closes") %></dt><dd><%= @event.registration_closes_at ? l(@event.registration_closes_at, format: :short) : t(".until_start") %></dd>
-      <dt class="text-slate-500"><%= t(".cancel_until") %></dt><dd><%= @event.cancel_until ? l(@event.cancel_until, format: :short) : t(".until_start") %></dd>
     </dl>
     <% if @event.description.present? %>
       <p class="mt-3 whitespace-pre-line text-sm text-slate-700"><%= @event.description %></p>

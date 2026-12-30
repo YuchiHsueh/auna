@@ -9,6 +9,7 @@ class RegistrationsMailer < ApplicationMailer
   # Approved: the spot is held. Includes a calendar invite.
   def approved(registration)
     compose(registration, :approved) do
+      @unit_names = @event.unit_names
       attachments["#{@event.title.parameterize.presence || "event"}.ics"] = { mime_type: "text/calendar", content: @event.to_ics }
     end
   end

@@ -53,7 +53,6 @@ en:
         host: Host
         registration_opens: Requests from
         registration_closes: Requests until
-        cancel_until: Free cancellation until
         always: once published
         until_start: the event start
       form:
@@ -68,7 +67,6 @@ en:
         spots_rules: Spots and rules
         capacity_hint: Leave blank to use the total capacity of the units.
         window_hint: Blank = requests open once published and close when the event starts.
-        cancel_hint: Blank = confirmed players can cancel until the event starts.
         publish: Publish event
         save_draft: Save draft
         save_changes: Save changes
@@ -90,7 +88,6 @@ en:
         capacity_override: Capacity
         registration_opens_at: Requests from
         registration_closes_at: Requests until
-        cancel_until: Cancel until
         planned_unit_ids: Units
     errors:
       models:

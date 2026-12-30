@@ -1,0 +1,16 @@
+es:
+  activerecord:
+    attributes:
+      account:
+        send_approval_emails: Enviar correo de confirmación
+  admin:
+    settings:
+      show:
+        title: Configuración
+        subtitle: "Ajustes de %{account}."
+        emails: Correos a los jugadores
+        send_approval_emails: Enviar un correo de confirmación cuando apruebo un lugar
+        send_approval_emails_hint: El jugador recibe los detalles del evento y de su reserva, con una invitación para su calendario. Si lo desactivas, el lugar se confirma igual pero no se envía ningún correo.
+        save: Guardar
+      update:
+        saved: Configuración guardada.

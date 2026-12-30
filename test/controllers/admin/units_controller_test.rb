@@ -85,4 +85,19 @@ class Admin::UnitsControllerTest < ActionDispatch::IntegrationTest
     assert_response :not_found
     assert_equal "Chair 1", units(:chair_1).reload.name
   end
+
+
+  test "operators cannot manage units, admins can" do
+    sign_in_via_form(users(:padel_operator))
+    get admin_units_path
+    assert_redirected_to root_path
+    assert_no_difference -> { Unit.unscoped.count } do
+      post admin_units_path, params: { unit: { name: "Hack", location_id: locations(:padel_main).id, unit_type_id: unit_types(:padel_court).id } }
+    end
+
+    delete session_path
+    sign_in_via_form(users(:padel_admin))
+    get admin_units_path
+    assert_response :success
+  end
 end

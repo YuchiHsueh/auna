@@ -31,6 +31,9 @@ es:
     show:
       back: ← Todos los eventos
       capacity: "Capacidad: %{total} lugares · disponibles: %{left}"
+      confirmed_title: Jugadores confirmados
+      confirmed_empty: Todavía no hay jugadores confirmados.
+      confirmed_spots: "%{count} lugares"
       teams_soon: Las inscripciones a torneos (por equipos) estarán disponibles pronto.
       sign_in_title: Inicia sesión para reservar
       sign_in_hint: Necesitas una cuenta para solicitar un lugar.
@@ -42,7 +45,7 @@ es:
       confirmed_hint: Tu lugar está confirmado. Te enviamos los detalles por correo.
       cancel: Cancelar mi solicitud
       cancel_confirm: ¿Seguro que quieres cancelar?
-      too_late: Ya pasó el plazo para cancelar. Comunícate con el club.
+      contact_club: "Para cancelar un lugar confirmado, comunícate con el club."
       reserve_title: Solicita tu lugar
       join_waitlist_title: Unirme a la lista de espera
       approval_notice: Tu lugar no queda reservado hasta que el club apruebe la solicitud.
@@ -59,7 +62,7 @@ es:
       already: Ya tienes una solicitud para este evento.
     destroy:
       cancelled: "Cancelaste tu lugar en %{event}."
-      too_late: Ya pasó el plazo para cancelar. Comunícate con el club.
+      too_late: "Esta reserva ya no se puede cancelar desde aquí. Comunícate con el club."
     index:
       title: Mis reservas
       empty: Todavía no tienes reservas.
@@ -150,7 +153,26 @@ es:
       waitlist: El evento está completo, así que quedas en la lista de espera.
     approved:
       subject: "Tu lugar en %{event} está confirmado"
-      intro: "¡Buenas noticias! El club aprobó tu solicitud para %{event}. Adjuntamos la invitación para tu calendario."
+      intro: "¡Buenas noticias! El club confirmó tu lugar en %{event}. Aquí tienes todos los detalles; también adjuntamos la invitación para tu calendario."
+      event_heading: Evento
+      reservation_heading: Tu reserva
+      event:
+        title: Evento
+        kind: Tipo
+        when: Fecha y hora
+        where: Lugar
+        units: Unidades
+        host: Anfitrión
+        description: Descripción
+      reservation:
+        reference: Referencia
+        name: A nombre de
+        spots: Lugares
+        status: Estado
+        status_value: Confirmada
+        requested: Solicitada
+        confirmed: Confirmada el
+      cancel_note: "Si no puedes asistir, avisa al club con tiempo para liberar tu lugar: una reserva confirmada solo la puede cancelar el club."
     rejected:
       subject: "Tu solicitud para %{event}"
       intro: "Lamentablemente el club no pudo aprobar tu solicitud para %{event}."

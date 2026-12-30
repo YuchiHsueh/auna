@@ -1,0 +1,6 @@
+<p><%= t("registrations_mailer.greeting", name: @user.first_name) %></p>
+<p><%= t("email_verifications_mailer.confirm.intro", account: @account.name) %></p>
+<p><%= link_to t("email_verifications_mailer.confirm.button"), @url %></p>
+<p><%= t("email_verifications_mailer.confirm.expires") %></p>
+<p><%= t("email_verifications_mailer.confirm.ignore") %></p>
+<p><%= @account.name %></p>

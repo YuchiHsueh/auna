@@ -218,4 +218,61 @@ class Admin::RegistrationsControllerTest < ActionDispatch::IntegrationTest
     post reject_admin_registration_path(registration)
     assert_equal "confirmed", status_of(registration)
   end
+
+
+  # --- the counters ------------------------------------------------------------------------
+
+  test "the tab counters and the nav badge drop requests once they are decided" do
+    a = request_spot(@event, @luis)
+    b = request_spot(@event, users(:padel_shared))
+    sign_in_via_form(@owner)
+
+    get admin_registrations_path
+    assert_select "nav[aria-label] a[aria-current=page]", /Pendientes\s*2/
+    assert_select "header nav a[href=?] span", admin_registrations_path, text: "2"
+
+    in_tenant(@padel) { [ a, b ].each { |registration| registration.approve!(by: @owner) } }
+
+    get admin_registrations_path
+    assert_select "a[aria-current=page]", /Pendientes\s*0/
+    assert_select "header nav a[href=?] span", admin_registrations_path, count: 0
+    assert_select "a", text: /Aprobadas\s*2/
+  end
+
+  test "requests for finished events are not counted anywhere, matching what the list shows" do
+    stale = request_spot(@event, @luis)
+    sign_in_via_form(@owner)
+
+    travel_to hour(21) do
+      get admin_registrations_path
+      assert_select "a[aria-current=page]", /Pendientes\s*0/
+      assert_select "li", count: 0
+      assert_select "header nav a[href=?] span", admin_registrations_path, count: 0
+    end
+    assert stale.reload.pending?
+  end
+
+  # --- roles -------------------------------------------------------------------------------
+
+  test "operators can work the inbox: see, approve and reject" do
+    a = request_spot(@event, @luis)
+    b = request_spot(@event, users(:padel_shared))
+    sign_in_via_form(users(:padel_operator))
+
+    get admin_registrations_path
+    assert_response :success
+
+    post approve_admin_registration_path(a)
+    post reject_admin_registration_path(b)
+    assert_equal "confirmed", status_of(a)
+    assert_equal "rejected", status_of(b)
+    assert_equal users(:padel_operator).id, Registration.unscoped.find(a.id).decided_by_id
+  end
+
+  test "admins can work the inbox too" do
+    a = request_spot(@event, @luis)
+    sign_in_via_form(users(:padel_admin))
+    post approve_admin_registration_path(a)
+    assert_equal "confirmed", status_of(a)
+  end
 end

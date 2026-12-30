@@ -31,6 +31,9 @@ en:
     show:
       back: ← All events
       capacity: "Capacity: %{total} spots · available: %{left}"
+      confirmed_title: Confirmed players
+      confirmed_empty: No confirmed players yet.
+      confirmed_spots: "%{count} spots"
       teams_soon: Tournament (team) registration will be available soon.
       sign_in_title: Sign in to reserve
       sign_in_hint: You need an account to request a spot.
@@ -42,7 +45,7 @@ en:
       confirmed_hint: Your spot is confirmed. We emailed you the details.
       cancel: Cancel my request
       cancel_confirm: Are you sure you want to cancel?
-      too_late: The cancellation deadline has passed. Please contact the club.
+      contact_club: "To cancel a confirmed spot, please contact the club."
       reserve_title: Request your spot
       join_waitlist_title: Join the waitlist
       approval_notice: Your spot is not reserved until the club approves the request.
@@ -59,7 +62,7 @@ en:
       already: You already have a request for this event.
     destroy:
       cancelled: "You cancelled your spot in %{event}."
-      too_late: The cancellation deadline has passed. Please contact the club.
+      too_late: "This reservation can no longer be cancelled here. Please contact the club."
     index:
       title: My reservations
       empty: You have no reservations yet.
@@ -150,7 +153,26 @@ en:
       waitlist: The event is full, so you are on the waitlist.
     approved:
       subject: "Your spot in %{event} is confirmed"
-      intro: "Good news! The club approved your request for %{event}. A calendar invite is attached."
+      intro: "Good news! The club confirmed your spot in %{event}. Here are all the details; we also attached a calendar invite."
+      event_heading: Event
+      reservation_heading: Your reservation
+      event:
+        title: Event
+        kind: Type
+        when: Date and time
+        where: Place
+        units: Units
+        host: Host
+        description: Description
+      reservation:
+        reference: Reference
+        name: Booked for
+        spots: Spots
+        status: Status
+        status_value: Confirmed
+        requested: Requested
+        confirmed: Confirmed on
+      cancel_note: "If you cannot make it, let the club know in time to free your spot: a confirmed reservation can only be cancelled by the club."
     rejected:
       subject: "Your request for %{event}"
       intro: "Unfortunately the club could not approve your request for %{event}."

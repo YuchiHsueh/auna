@@ -1,0 +1,16 @@
+en:
+  activerecord:
+    attributes:
+      account:
+        send_approval_emails: Send confirmation email
+  admin:
+    settings:
+      show:
+        title: Settings
+        subtitle: "Settings for %{account}."
+        emails: Emails to players
+        send_approval_emails: Send a confirmation email when I approve a spot
+        send_approval_emails_hint: The player receives the event and reservation details, with a calendar invite. If you turn it off, the spot is still confirmed but no email is sent.
+        save: Save
+      update:
+        saved: Settings saved.

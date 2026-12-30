@@ -75,11 +75,6 @@ class Event < ApplicationRecord
       (registration_closes_at.nil? || now <= registration_closes_at)
   end
 
-  # Until when a confirmed player may cancel on their own.
-  def cancellation_deadline
-    cancel_until || starts_at
-  end
-
   # Calendar invite for the confirmation email.
   def to_ics
     stamp = ->(time) { time.utc.strftime("%Y%m%dT%H%M%SZ") }
@@ -95,6 +90,11 @@ class Event < ApplicationRecord
       "LOCATION:#{escape.call([ location.name, location.address ].compact_blank.join(", "))}",
       "END:VEVENT", "END:VCALENDAR"
     ].join("\r\n") + "\r\n"
+  end
+
+  # Names of the units this event takes (courts, tables...), in a stable order.
+  def unit_names
+    Unit.where(id: allocations.select(:unit_id)).ordered.pluck(:name)
   end
 
   def spots_left
@@ -162,7 +162,7 @@ class Event < ApplicationRecord
 
     def host_is_staff
       return unless host_id
-      errors.add(:host, :invalid) unless host&.owner? || host&.admin? || host&.staff?
+      errors.add(:host, :invalid) unless host&.team?
     end
 
     # Units must exist for this business, be active, belong to the event's location, and the
@@ -194,9 +194,6 @@ class Event < ApplicationRecord
     def registration_window_is_sane
       if registration_closes_at && starts_at && registration_closes_at > starts_at
         errors.add(:registration_closes_at, :on_or_before_start)
-      end
-      if cancel_until && starts_at && cancel_until > starts_at
-        errors.add(:cancel_until, :on_or_before_start)
       end
     end
 

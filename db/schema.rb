@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_05_100001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_110001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "pg_catalog.plpgsql"
@@ -22,6 +22,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_100001) do
     t.string "locale", default: "es", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "send_approval_emails", default: true, null: false
     t.index ["subdomain"], name: "index_accounts_on_subdomain", unique: true
   end
 
@@ -62,7 +63,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_100001) do
     t.integer "capacity_override"
     t.datetime "registration_opens_at"
     t.datetime "registration_closes_at"
-    t.datetime "cancel_until"
     t.datetime "published_at"
     t.datetime "cancelled_at"
     t.datetime "created_at", null: false
@@ -199,6 +199,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_100001) do
     t.index ["account_id", "email_address"], name: "index_users_on_account_id_and_email_address", unique: true
     t.index ["account_id", "id"], name: "index_users_on_account_id_and_id", unique: true
     t.index ["account_id"], name: "index_users_on_account_id"
+    t.check_constraint "role::text = ANY (ARRAY['superadmin'::character varying, 'admin'::character varying, 'operator'::character varying, 'customer'::character varying]::text[])", name: "users_role_allowed"
   end
 
   add_foreign_key "allocations", "accounts"

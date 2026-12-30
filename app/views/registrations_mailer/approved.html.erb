@@ -1,11 +1,38 @@
+<%
+  cell = "padding: 6px 12px 6px 0; vertical-align: top; color: #475569;"
+  value = "padding: 6px 0; vertical-align: top;"
+  heading = "margin: 24px 0 4px; font-size: 16px;"
+  started = @registration.decided_at || @registration.updated_at
+  rows_event = [
+    [ t("registrations_mailer.approved.event.title"), tag.strong(@event.title) ],
+    [ t("registrations_mailer.approved.event.kind"), t("event_kinds.#{@event.kind}") ],
+    [ t("registrations_mailer.approved.event.when"), event_when(@event, @zone) ],
+    [ t("registrations_mailer.approved.event.where"), [ @event.location.name, @event.location.address.presence ].compact.join(", ") ]
+  ]
+  rows_event << [ t("registrations_mailer.approved.event.units"), @unit_names.to_sentence ] if @unit_names.any?
+  rows_event << [ t("registrations_mailer.approved.event.host"), @event.host.full_name ] if @event.host
+  rows_event << [ t("registrations_mailer.approved.event.description"), simple_format(@event.description) ] if @event.description.present?
+  rows_reservation = [
+    [ t("registrations_mailer.approved.reservation.reference"), tag.strong(@registration.reference) ],
+    [ t("registrations_mailer.approved.reservation.name"), @user.full_name ],
+    [ t("registrations_mailer.approved.reservation.spots"), @registration.spots ],
+    [ t("registrations_mailer.approved.reservation.status"), t("registrations_mailer.approved.reservation.status_value") ],
+    [ t("registrations_mailer.approved.reservation.requested"), l(@registration.created_at.in_time_zone(@zone), format: :long) ],
+    [ t("registrations_mailer.approved.reservation.confirmed"), l(started.in_time_zone(@zone), format: :long) ]
+  ]
+%>
 <p><%= t("registrations_mailer.greeting", name: @user.first_name) %></p>
 <p><%= t("registrations_mailer.approved.intro", event: @event.title) %></p>
-<%= render "registrations_mailer/details", registration: @registration, event: @event, zone: @zone %>
-<% if "approved" == "requested" && @registration.waitlisted? %>
-  <p><%= t("registrations_mailer.requested.waitlist") %></p>
+
+<% { event_heading: rows_event, reservation_heading: rows_reservation }.each do |title, rows| %>
+  <h2 style="<%= heading %>"><%= t("registrations_mailer.approved.#{title}") %></h2>
+  <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+    <% rows.each do |label, content| %>
+      <tr><td style="<%= cell %>"><%= label %></td><td style="<%= value %>"><%= content %></td></tr>
+    <% end %>
+  </table>
 <% end %>
-<% if "approved" == "rejected" && @registration.decision_note.present? %>
-  <p><%= t("registrations_mailer.rejected.note", note: @registration.decision_note) %></p>
-<% end %>
+
+<p style="margin-top: 24px;"><%= t("registrations_mailer.approved.cancel_note") %></p>
 <p><%= link_to t("registrations_mailer.my_reservations"), @reservations_url %></p>
 <p><%= @account.name %></p>

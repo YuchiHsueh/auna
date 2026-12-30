@@ -173,17 +173,17 @@ class GoogleAuthTest < ActionDispatch::IntegrationTest
 
   test "linking Google to an unverified password account revokes that password and its sessions" do
     # Someone registered luis@example.com with a password but never proved they own the inbox.
-    luis = users(:padel_customer)
+    luis = users(:padel_unverified)
     squatter_session = luis.sessions.create!
     assert_not luis.email_verified?
 
-    sign_in_with_google(@padel, google_profile(email: "luis@example.com", uid: "g-luis"))
+    sign_in_with_google(@padel, google_profile(email: "una@example.com", uid: "g-luis"))
 
     luis.reload
     assert luis.email_verified?
     assert_equal [ "g-luis" ], identities_of(luis).pluck(:uid)
     assert_not Session.exists?(squatter_session.id), "old sessions must be signed out"
-    in_tenant(@padel) { assert_nil User.authenticate_by(email_address: "luis@example.com", password: PASSWORD), "the old password must stop working" }
+    in_tenant(@padel) { assert_nil User.authenticate_by(email_address: "una@example.com", password: PASSWORD), "the old password must stop working" }
     assert_equal luis.id, Session.order(:id).last.user_id
   end
 

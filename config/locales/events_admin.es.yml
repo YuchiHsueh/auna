@@ -53,7 +53,6 @@ es:
         host: Responsable
         registration_opens: Solicitudes desde
         registration_closes: Solicitudes hasta
-        cancel_until: Cancelación gratuita hasta
         always: desde que se publica
         until_start: el inicio del evento
       form:
@@ -68,7 +67,6 @@ es:
         spots_rules: Lugares y reglas
         capacity_hint: Déjalo vacío para usar la suma de la capacidad de las unidades.
         window_hint: Vacío = se puede solicitar desde que se publica hasta el inicio del evento.
-        cancel_hint: Vacío = los jugadores confirmados pueden cancelar hasta el inicio del evento.
         publish: Publicar evento
         save_draft: Guardar borrador
         save_changes: Guardar cambios
@@ -90,7 +88,6 @@ es:
         capacity_override: Capacidad
         registration_opens_at: Solicitudes desde
         registration_closes_at: Solicitudes hasta
-        cancel_until: Cancelación hasta
         planned_unit_ids: Unidades
     errors:
       models:

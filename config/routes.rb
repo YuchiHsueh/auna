@@ -3,6 +3,11 @@ Rails.application.routes.draw do
   resource :registration, only: %i[ new create ]
   resource :profile, only: %i[ edit update ]
 
+  # Email confirmation: resend a link (signed in), and open/confirm the emailed one.
+  post "email_verification", to: "email_verifications#create", as: :email_verification
+  get "email_verification/:token", to: "email_verifications#show", as: :email_verification_confirmation
+  patch "email_verification/:token", to: "email_verifications#update"
+
   # Google sign-in: start and finish on the business's subdomain, callback on the platform host.
   get "auth/google", to: "google_auth#start", as: :google_auth
   get "auth/google/finish", to: "google_auth#finish", as: :google_auth_finish
@@ -24,6 +29,8 @@ Rails.application.routes.draw do
   resources :reservations, only: :index
 
   namespace :admin do
+    resource :dashboard, only: :show
+    resource :settings, only: %i[ show update ]
     resources :units, except: %i[ show destroy ]
     resources :events do
       member do

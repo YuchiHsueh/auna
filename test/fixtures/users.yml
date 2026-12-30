@@ -8,10 +8,31 @@ padel_owner:
   phone: "+51999000001"
   dni: "10000001"
   password_digest: <%= password_digest %>
-  role: owner
+  role: superadmin
   email_verified_at: 2026-01-01 00:00:00
 
-# Registered with a password, email never verified.
+padel_admin:
+  account: padel
+  first_name: Adela
+  last_name: Admin
+  email_address: admin@padel.test
+  phone: "+51999000011"
+  dni: "10000011"
+  password_digest: <%= password_digest %>
+  role: admin
+  email_verified_at: 2026-01-01 00:00:00
+
+padel_operator:
+  account: padel
+  first_name: Omar
+  last_name: Operator
+  email_address: operator@padel.test
+  phone: "+51999000012"
+  dni: "10000012"
+  password_digest: <%= password_digest %>
+  role: operator
+  email_verified_at: 2026-01-01 00:00:00
+
 padel_customer:
   account: padel
   first_name: Luis
@@ -19,6 +40,18 @@ padel_customer:
   email_address: luis@example.com
   phone: "+51999000002"
   dni: "10000002"
+  password_digest: <%= password_digest %>
+  role: customer
+  email_verified_at: 2026-01-01 00:00:00
+
+# Registered with a password, email never confirmed.
+padel_unverified:
+  account: padel
+  first_name: Una
+  last_name: Unverified
+  email_address: una@example.com
+  phone: "+51999000013"
+  dni: "10000013"
   password_digest: <%= password_digest %>
   role: customer
 
@@ -39,7 +72,7 @@ barber_owner:
   phone: "+51999000003"
   dni: "20000001"
   password_digest: <%= password_digest %>
-  role: owner
+  role: superadmin
 
 # Same person, separate logins at two businesses.
 padel_shared:

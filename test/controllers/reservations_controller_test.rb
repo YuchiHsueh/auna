@@ -107,20 +107,53 @@ class ReservationsControllerTest < ActionDispatch::IntegrationTest
     assert registrations_for(@luis).sole.cancelled?
   end
 
-  test "a confirmed spot can be cancelled before the deadline but not after" do
-    event = published_event([ units(:tennis_1) ], from: 15, to: 16, cancel_until: hour(12))
-    registration = approved_spot(event, @luis)
+  test "a confirmed spot cannot be cancelled by the player, even by calling the endpoint" do
+    registration = approved_spot(@event, @luis)
     sign_in_via_form(@luis)
 
-    travel_to hour(13) do
-      delete event_reservation_path(event)
-      assert_redirected_to event_path(event)
-      assert Registration.unscoped.find(registration.id).confirmed?, "too late: still confirmed"
+    delete event_reservation_path(@event)
+
+    assert_redirected_to event_path(@event)
+    follow_redirect!
+    assert_select "#alert", /ya no se puede cancelar/
+    assert Registration.unscoped.find(registration.id).confirmed?
+  end
+
+  test "a pending request cannot be cancelled once the event started" do
+    registration = request_spot(@event, @luis)
+    sign_in_via_form(@luis)
+
+    travel_to(hour(19)) { delete event_reservation_path(@event) }
+
+    assert Registration.unscoped.find(registration.id).pending?
+  end
+
+  test "no cancel button once the event has started, even for a pending request" do
+    request_spot(@event, @luis)
+    sign_in_via_form(@luis)
+
+    travel_to(hour(19)) do
+      get event_path(@event)
+      assert_select "button", text: /Cancelar/, count: 0
     end
-    travel_to hour(11) do
-      delete event_reservation_path(event)
-      assert Registration.unscoped.find(registration.id).cancelled?
-    end
+  end
+
+  test "the cancel button shows for a pending request and not for a confirmed spot" do
+    pending = request_spot(@event, @luis)
+    sign_in_via_form(@luis)
+
+    get event_path(@event)
+    assert_select "form[action=?] button, form[action=?] input[type=submit]", event_reservation_path(@event), event_reservation_path(@event), text: /Cancelar/
+    get reservations_path
+    assert_select "button", text: "Cancelar"
+
+    in_tenant(@padel) { pending.approve!(by: users(:padel_owner)) }
+
+    get event_path(@event)
+    assert_select "button", text: /Cancelar/, count: 0
+    assert_select "p", /comunícate con el club/
+    get reservations_path
+    assert_select "button", text: "Cancelar", count: 0
   end
 
   test "a player cannot cancel someone else's registration" do

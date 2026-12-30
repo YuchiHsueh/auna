@@ -8,7 +8,19 @@ class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
   has_many :identities, dependent: :destroy
 
-  enum :role, { customer: "customer", staff: "staff", admin: "admin", owner: "owner" }, default: :customer
+  # superadmin: runs the business (everything an admin can, plus whatever is reserved for the
+  #   business's top role later, like managing the team).
+  # admin: sets up and runs the business: events, units, approvals, the schedule.
+  # operator: front desk. Sees the schedule and decides on spot requests, nothing else.
+  # customer: a player.
+  # The link emailed at sign-up. A signed token that cannot be forged, expires, and stops
+  # working the moment it is used: verifying changes `email_verified_at`, which is part of
+  # what the token is bound to. It is also bound to the business and the address.
+  generates_token_for :email_verification, expires_in: 2.days do
+    Digest::SHA256.hexdigest([ account_id, email_address, email_verified_at&.to_f ].join("|"))
+  end
+
+  enum :role, { customer: "customer", operator: "operator", admin: "admin", superadmin: "superadmin" }, default: :customer
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
   normalizes :first_name, :last_name, with: ->(n) { n.squish }
@@ -33,6 +45,12 @@ class User < ApplicationRecord
     [ first_name, last_name ].compact_blank.join(" ")
   end
 
+  # What other players may see: first name and the initial of the last name.
+  def public_name
+    initial = last_name.to_s[0]
+    initial ? "#{first_name} #{initial.upcase}." : first_name
+  end
+
   def profile_complete?
     last_name.present? && phone.present? && dni.present?
   end
@@ -41,7 +59,19 @@ class User < ApplicationRecord
     email_verified_at.present?
   end
 
+  # Marks the address as confirmed. False if it already was.
+  def verify_email!
+    return false if email_verified?
+    update!(email_verified_at: Time.current)
+  end
+
+  # Can set up and change things: events, units.
   def manager?
-    owner? || admin?
+    superadmin? || admin?
+  end
+
+  # Works for the business: reaches the admin area (schedule, approvals).
+  def team?
+    superadmin? || admin? || operator?
   end
 end

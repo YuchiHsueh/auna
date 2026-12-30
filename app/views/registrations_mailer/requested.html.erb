@@ -1,11 +1,8 @@
 <p><%= t("registrations_mailer.greeting", name: @user.first_name) %></p>
 <p><%= t("registrations_mailer.requested.intro", event: @event.title) %></p>
 <%= render "registrations_mailer/details", registration: @registration, event: @event, zone: @zone %>
-<% if "requested" == "requested" && @registration.waitlisted? %>
+<% if @registration.waitlisted? %>
   <p><%= t("registrations_mailer.requested.waitlist") %></p>
-<% end %>
-<% if "requested" == "rejected" && @registration.decision_note.present? %>
-  <p><%= t("registrations_mailer.rejected.note", note: @registration.decision_note) %></p>
 <% end %>
 <p><%= link_to t("registrations_mailer.my_reservations"), @reservations_url %></p>
 <p><%= @account.name %></p>

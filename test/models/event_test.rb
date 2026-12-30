@@ -142,10 +142,9 @@ class EventTest < ActiveSupport::TestCase
   test "registration deadlines must be before the event starts" do
     in_tenant(@padel) do
       event = Event.new(location: locations(:padel_main), title: "Bad", starts_at: hour(18), ends_at: hour(20),
-                        registration_closes_at: hour(19), cancel_until: hour(19))
+                        registration_closes_at: hour(19))
       assert_not event.valid?
       assert event.errors.key?(:registration_closes_at)
-      assert event.errors.key?(:cancel_until)
     end
   end
 

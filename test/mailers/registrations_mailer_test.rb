@@ -80,4 +80,53 @@ class RegistrationsMailerTest < ActionMailer::TestCase
       end
     end
   end
+
+
+  test "approved lists every detail of the event and of the reservation" do
+    event = published_event([ units(:court_1), units(:court_2) ], title: "Sunday americano", kind: :special_class, day: 14,
+                            description: "Bring water.\nLevel 3+", host: users(:padel_owner), capacity_override: 8)
+    registration = request_spot(event, @luis, spots: 2)
+    in_tenant(@padel) { registration.approve!(by: users(:padel_owner)) }
+    mail = deliver(:approved, registration.reload)
+
+    [ mail.html_part.body.to_s, mail.text_part.body.to_s ].each do |body|
+      assert_includes body, "Sunday americano"
+      assert_includes body, "Clase especial"
+      assert_includes body, "18:00–20:00"
+      assert_includes body, "Sede Central"
+      assert_includes body, "Court 1 y Court 2"
+      assert_includes body, "Ana Owner" # host
+      assert_includes body, "Bring water."
+      assert_includes body, registration.reference
+      assert_includes body, "Luis Player"
+      assert_includes body, "Confirmada"
+      assert_match(/2\b/, body)
+      assert_match(/solo la puede cancelar el club/, body)
+      assert_includes body, "http://padelclub.localhost/reservations"
+    end
+  end
+
+  test "approved leaves out the optional rows when the event has no host or description" do
+    mail = deliver(:approved, approved_spot(@event, @luis))
+    text = mail.text_part.body.to_s
+
+    assert_no_match(/Anfitrión|Descripción/, text)
+    assert_match(/Unidades: Court 1/, text)
+  end
+
+  test "approved is written in the business's language" do
+    event = published_event([ units(:chair_1) ], title: "Cut night", account: accounts(:barber))
+    registration = request_spot(event, users(:barber_shared))
+    in_tenant(accounts(:barber)) { registration.approve!(by: users(:barber_owner)) }
+    mail = deliver(:approved, registration.reload)
+
+    assert_equal "Your spot in Cut night is confirmed", mail.subject
+    assert_match(/Booked for: Sam Shared/, mail.text_part.body.to_s)
+    assert_match(/Status: Confirmed/, mail.text_part.body.to_s)
+  end
+
+  test "a registration reference is a padded number" do
+    registration = request_spot(@event, @luis)
+    assert_equal "R-#{registration.id.to_s.rjust(5, "0")}", registration.reference
+  end
 end

@@ -1,8 +1,8 @@
 es:
   roles:
-    owner: Propietario
+    superadmin: Superadministrador
     admin: Administrador
-    staff: Personal
+    operator: Operador
     customer: Cliente
   layout:
     main_nav: Navegación principal
@@ -33,7 +33,7 @@ es:
       forgot: ¿Olvidaste tu contraseña?
       no_account: Crear una cuenta
   registrations:
-    created: "¡Bienvenido, %{name}!"
+    created: "¡Bienvenido, %{name}! Te enviamos un correo a %{email} para confirmar tu dirección."
     new:
       title: Crear cuenta
       subtitle: "Regístrate para reservar en %{account}."

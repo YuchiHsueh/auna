@@ -7,14 +7,17 @@ module Admin
 
     def index
       @tab = TABS.key?(params[:tab]) ? params[:tab] : "pending"
-      by_status = Registration.group(:status).count
-      @counts = TABS.transform_values { |statuses| by_status.values_at(*statuses).compact.sum }
+      # The counts match what each tab lists: pending and confirmed requests only count while
+      # their event hasn't finished; the closed history counts everything.
+      upcoming = Registration.for_upcoming_events.group("registrations.status").count
+      history = Registration.group(:status).count
+      @counts = TABS.to_h { |tab, statuses| [ tab, (tab == "closed" ? history : upcoming).values_at(*statuses).compact.sum ] }
 
       scope = Registration.where(status: TABS[@tab]).joins(:event).includes(:user, :decided_by, event: :location)
       scope = if @tab == "closed"
         scope.order("registrations.updated_at DESC").limit(100)
       else
-        scope.where("events.ends_at > ?", Time.current).order("events.starts_at ASC", "registrations.created_at ASC", "registrations.id ASC")
+        scope.for_upcoming_events.order("events.starts_at ASC", "registrations.created_at ASC", "registrations.id ASC")
       end
       @registrations_by_event = scope.group_by(&:event)
     end

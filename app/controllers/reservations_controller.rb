@@ -11,6 +11,8 @@ class ReservationsController < ApplicationController
   end
 
   def create
+    return redirect_to(event_path(@event), alert: t(".unverified")) unless Current.user.email_verified?
+
     registration = Registration.new(event: @event, user: Current.user, spots: spots_param)
 
     if registration.save

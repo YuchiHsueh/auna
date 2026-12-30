@@ -13,6 +13,22 @@
     <% end %>
     <% if @event.registrable_kind? %>
       <p class="mt-4 text-sm text-slate-600"><%= t(".capacity", total: @event.capacity, left: @event.spots_left) %></p>
+
+      <h2 class="mt-8 text-lg font-semibold"><%= t(".confirmed_title") %> <span class="font-normal text-slate-500">(<%= @event.spots_taken %>)</span></h2>
+      <% if @confirmed.empty? %>
+        <p class="mt-2 text-sm text-slate-600"><%= t(".confirmed_empty") %></p>
+      <% else %>
+        <ul class="mt-3 divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white">
+          <% @confirmed.each do |registration| %>
+            <li class="flex items-center justify-between gap-3 px-4 py-2.5">
+              <span><%= registration.user.public_name %></span>
+              <% if registration.spots > 1 %>
+                <span class="text-sm text-slate-500"><%= t(".confirmed_spots", count: registration.spots) %></span>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
     <% end %>
   </section>
 
@@ -31,16 +47,19 @@
       <p class="mt-3 text-slate-700"><%= t(".your_request", count: @registration.spots) %></p>
       <% if @registration.pending? %>
         <p class="mt-2 text-sm text-slate-600"><%= @registration.waitlisted? ? t(".waitlist_hint", position: @registration.queue_position) : t(".pending_hint") %></p>
+        <% if @registration.cancellable_by_player? %>
+          <%= button_to t(".cancel"), event_reservation_path(@event), method: :delete,
+                data: { turbo_confirm: t(".cancel_confirm") },
+                class: "mt-4 w-full rounded-lg border border-slate-300 px-4 py-2.5 font-medium hover:bg-slate-100 cursor-pointer" %>
+        <% end %>
       <% else %>
         <p class="mt-2 text-sm text-slate-600"><%= t(".confirmed_hint") %></p>
+        <p class="mt-2 text-sm text-slate-500"><%= t(".contact_club") %></p>
       <% end %>
-      <% if @registration.cancellable_by_player? %>
-        <%= button_to t(".cancel"), event_reservation_path(@event), method: :delete,
-              data: { turbo_confirm: t(".cancel_confirm") },
-              class: "mt-4 w-full rounded-lg border border-slate-300 px-4 py-2.5 font-medium hover:bg-slate-100 cursor-pointer" %>
-      <% else %>
-        <p class="mt-3 text-sm text-slate-500"><%= t(".too_late") %></p>
-      <% end %>
+    <% elsif !Current.user.email_verified? %>
+      <h2 class="font-semibold"><%= t("email_verifications.needed_title") %></h2>
+      <p class="mt-1 text-sm text-slate-600"><%= t("email_verifications.needed_text", email: Current.user.email_address) %></p>
+      <%= button_to t("email_verifications.resend"), email_verification_path, method: :post, class: "mt-4 w-full rounded-lg border border-slate-300 px-4 py-2.5 font-medium hover:bg-slate-100 cursor-pointer" %>
     <% elsif @event.accepting_registrations? %>
       <h2 class="font-semibold"><%= @event.spots_left.positive? ? t(".reserve_title") : t(".join_waitlist_title") %></h2>
       <p class="mt-1 text-sm text-slate-600"><%= t(".approval_notice") %></p>

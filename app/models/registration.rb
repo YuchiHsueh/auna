@@ -21,11 +21,18 @@ class Registration < ApplicationRecord
   enum :status, { pending: "pending", confirmed: "confirmed", rejected: "rejected", cancelled: "cancelled" }, default: :pending
 
   scope :live, -> { where(status: %w[ pending confirmed ]) }
+  # Registrations for events that have not finished. Past ones can no longer be acted on.
+  scope :for_upcoming_events, -> { joins(:event).where("events.ends_at > ?", Time.current) }
   scope :in_queue_order, -> { order(:created_at, :id) }
 
   validates :spots, numericality: { only_integer: true, greater_than_or_equal_to: 1, less_than_or_equal_to: MAX_SPOTS }
   validates :user_id, uniqueness: { scope: :event_id, conditions: -> { live } }, if: :live?
   validate :event_accepts_requests, on: :create
+
+  # What the player quotes to the club: "R-00042".
+  def reference
+    "R-#{id.to_s.rjust(5, "0")}"
+  end
 
   def live?
     pending? || confirmed?
@@ -42,11 +49,10 @@ class Registration < ApplicationRecord
     event.registrations.pending.where("registrations.created_at < ? OR (registrations.created_at = ? AND registrations.id < ?)", created_at, created_at, id).count + 1
   end
 
-  # Players may withdraw a request any time before the event, and a confirmed spot until the
-  # event's cancellation deadline (the start, if none was set).
+  # Players may withdraw a request (still pending) until the event starts. Once the club
+  # confirmed a spot, only the club can remove it.
   def cancellable_by_player?
-    return false unless live?
-    pending? ? Time.current < event.starts_at : Time.current < event.cancellation_deadline
+    pending? && Time.current < event.starts_at
   end
 
   def approve!(by:)
@@ -58,7 +64,7 @@ class Registration < ApplicationRecord
 
       update!(status: :confirmed, decided_by: by, decided_at: Time.current, decision_note: nil)
     end
-    RegistrationsMailer.approved(self).deliver_later
+    RegistrationsMailer.approved(self).deliver_later if account.send_approval_emails?
     self
   end
 

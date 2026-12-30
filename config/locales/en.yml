@@ -1,8 +1,8 @@
 en:
   roles:
-    owner: Owner
+    superadmin: Superadmin
     admin: Admin
-    staff: Staff
+    operator: Operator
     customer: Customer
   layout:
     main_nav: Main navigation
@@ -33,7 +33,7 @@ en:
       forgot: Forgot your password?
       no_account: Create an account
   registrations:
-    created: "Welcome, %{name}!"
+    created: "Welcome, %{name}! We emailed %{email} so you can confirm your address."
     new:
       title: Create account
       subtitle: "Sign up to book at %{account}."

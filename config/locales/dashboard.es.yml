@@ -1,0 +1,37 @@
+es:
+  layout:
+    dashboard: Agenda
+    dark_mode: Modo oscuro
+    settings: Configuración
+  admin:
+    dashboards:
+      show:
+        title: Agenda
+        day_nav: Cambiar de día
+        previous: ← Anterior
+        today: Hoy
+        next: Siguiente →
+        go_to: Ir a la fecha
+        go: Ir
+        legend: Leyenda
+        legend_items:
+          open_play: Juego abierto
+          special_class: Clase especial
+          tournament: Torneo
+          rental: Alquiler
+          maintenance: Mantenimiento
+          draft: Borrador (sin bloquear)
+          closed: Cerrado
+        no_units: Todavía no hay unidades activas.
+        closed_all_day: Sin horario de atención este día.
+        scroll_region: "Horario de %{location}"
+      block:
+        draft: Borrador
+        spots: "%{confirmed}/%{capacity} lugares"
+        pending:
+          one: "%{count} pendiente"
+          other: "%{count} pendientes"
+        kinds:
+          event: Evento
+          rental: Alquiler
+          maintenance: Mantenimiento

@@ -1,0 +1,39 @@
+es:
+  email_verifications:
+    banner: "Confirma tu correo (%{email}) para poder solicitar lugares. Te enviamos un enlace."
+    resend: Reenviar correo de confirmación
+    needed_title: Confirma tu correo
+    needed_text: "Para solicitar un lugar primero confirma %{email}. Revisa tu bandeja de entrada o pide un nuevo enlace."
+    show:
+      title: Confirmar correo
+      intro: "Confirma que %{email} es tu correo."
+      button: Confirmar mi correo
+      note: Este enlace funciona una sola vez y vence en 2 días.
+    invalid:
+      title: Este enlace ya no sirve
+      text: Venció, ya se usó o no es válido. Pide uno nuevo y úsalo desde el correo más reciente.
+      resend: Enviarme un enlace nuevo
+      sign_in: Iniciar sesión
+      already_title: Tu correo ya está confirmado
+      already_text: No necesitas hacer nada más.
+      home: Ir al inicio
+    update:
+      verified: "¡Listo! Tu correo está confirmado."
+    create:
+      sent: "Te enviamos un nuevo enlace a %{email}."
+      already: Tu correo ya está confirmado.
+  email_verifications_mailer:
+    confirm:
+      subject: "Confirma tu correo en %{account}"
+      intro: "Gracias por registrarte en %{account}. Confirma que este correo es tuyo con el siguiente enlace:"
+      button: Confirmar mi correo
+      expires: El enlace funciona una sola vez y vence en 2 días.
+      ignore: Si no creaste esta cuenta, ignora este mensaje.
+  reservations:
+    create:
+      unverified: Confirma tu correo para solicitar un lugar. Te enviamos un enlace.
+  admin:
+    registrations:
+      player:
+        verified: verificado
+        unverified: sin verificar

@@ -1,7 +1,8 @@
 # Demo data for development. Safe to run repeatedly.
 #
-#   http://padelclub.localhost:3000   owner@padelclub.test / password123
-#   http://studio.localhost:3000      owner@studio.test / password123
+#   http://padelclub.localhost:3000   owner@padelclub.test (superadmin) / password123
+#                                     admin@padelclub.test, operator@padelclub.test / password123
+#   http://studio.localhost:3000      owner@studio.test (superadmin) / password123
 return unless Rails.env.development?
 
 def seed_account(attrs, location_name:, unit_type:, unit_names:)
@@ -10,8 +11,15 @@ def seed_account(attrs, location_name:, unit_type:, unit_names:)
   ActsAsTenant.with_tenant(account) do
     owner = User.find_or_initialize_by(email_address: "owner@#{account.subdomain}.test")
     owner.assign_attributes(first_name: "Owner", last_name: account.name, phone: "+51999000000", dni: "00000000",
-                            password: "password123", role: :owner, email_verified_at: Time.current)
+                            password: "password123", role: :superadmin, email_verified_at: Time.current)
     owner.save!
+
+    { admin: "Admin", operator: "Operator" }.each do |role, first_name|
+      team = User.find_or_initialize_by(email_address: "#{role}@#{account.subdomain}.test")
+      team.assign_attributes(first_name: first_name, last_name: account.name, phone: "+51999000001", dni: "00000001",
+                             password: "password123", role: role, email_verified_at: Time.current)
+      team.save!
+    end
 
     location = Location.find_or_create_by!(name: location_name)
     (0..6).each do |wday|
@@ -60,13 +68,14 @@ end
 # Demo players: one confirmed, two waiting for a manager's approval.
 ActsAsTenant.with_tenant(padel) do
   event = Event.find_by!(title: "Juego abierto")
-  owner = User.find_by!(role: :owner)
+  owner = User.find_by!(role: :superadmin)
 
   [ [ "Lucía", "Fernández", "lucia@example.com", "+51987654321", "45678901", :confirmed ],
     [ "Mateo", "Rojas", "mateo@example.com", "+51987654322", "45678902", :pending ],
     [ "Valeria", "Quispe", "valeria@example.com", "+51987654323", "45678903", :pending ] ].each do |first, last, email, phone, dni, state|
     player = User.find_or_initialize_by(email_address: email)
-    player.assign_attributes(first_name: first, last_name: last, phone: phone, dni: dni, password: "password123", role: :customer)
+    player.assign_attributes(first_name: first, last_name: last, phone: phone, dni: dni, password: "password123", role: :customer,
+                             email_verified_at: Time.current)
     player.save!(context: :registration)
 
     next if Registration.exists?(event: event, user: player)

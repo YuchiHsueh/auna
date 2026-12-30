@@ -98,6 +98,29 @@ class RegistrationTest < ActiveSupport::TestCase
     in_tenant(@padel) { assert_equal 2, event.spots_taken }
   end
 
+  test "approving emails the confirmation unless the business turned that off" do
+    event = published_event([ @court_1 ], capacity_override: 4)
+    first = request_spot(event, @luis)
+    second = request_spot(event, @sam)
+
+    assert_enqueued_emails 1 do
+      in_tenant(@padel) { first.approve!(by: @owner) }
+    end
+
+    @padel.update!(send_approval_emails: false)
+    assert_no_enqueued_emails do
+      in_tenant(@padel) { second.approve!(by: @owner) }
+    end
+    assert second.reload.confirmed?, "the spot is still confirmed without the email"
+  end
+
+  test "the confirmation email setting is per business and on by default" do
+    assert accounts(:padel).send_approval_emails?
+    assert accounts(:barber).send_approval_emails?
+    accounts(:padel).update!(send_approval_emails: false)
+    assert accounts(:barber).reload.send_approval_emails?
+  end
+
   test "approving is refused when there is not enough room, and the request stays pending" do
     event = published_event([ @court_1 ], capacity_override: 3)
     approved_spot(event, @luis, spots: 2)
@@ -208,31 +231,43 @@ class RegistrationTest < ActiveSupport::TestCase
     in_tenant(@padel) { assert_equal 0, event.spots_taken }
   end
 
-  test "players can withdraw a pending request until the event, and a confirmed spot until the cancellation deadline" do
-    event = published_event([ @court_1 ], cancel_until: hour(12))
+  test "players can withdraw a pending request until the event starts, but never a confirmed spot" do
+    event = published_event([ @court_1 ])
     pending = request_spot(event, @luis)
     confirmed = approved_spot(event, @sam)
 
     travel_to hour(11) do
-      in_tenant(@padel) { assert pending.cancellable_by_player? && confirmed.cancellable_by_player? }
-    end
-    travel_to hour(13) do
       in_tenant(@padel) do
-        assert pending.cancellable_by_player?, "a request that holds nothing can be withdrawn anytime"
-        assert_not confirmed.cancellable_by_player?, "the deadline for confirmed spots has passed"
+        assert pending.cancellable_by_player?
+        assert_not confirmed.cancellable_by_player?, "once approved, only the club can remove the spot"
       end
     end
-    travel_to hour(18, 1) do
-      in_tenant(@padel) { assert_not pending.cancellable_by_player? }
+    travel_to hour(17, 59) do
+      in_tenant(@padel) { assert pending.cancellable_by_player? }
+    end
+    travel_to hour(18) do
+      in_tenant(@padel) { assert_not pending.cancellable_by_player?, "the event started" }
     end
   end
 
-  test "without a cancellation deadline a confirmed spot is cancellable until the event starts" do
+  test "a request that is rejected or cancelled is not cancellable" do
     event = published_event([ @court_1 ])
-    confirmed = approved_spot(event, @luis)
+    rejected = request_spot(event, @luis)
+    in_tenant(@padel) { rejected.reject!(by: @owner) }
+    cancelled = request_spot(event, @sam)
+    in_tenant(@padel) { cancelled.cancel! }
 
-    travel_to(hour(17, 59)) { in_tenant(@padel) { assert confirmed.cancellable_by_player? } }
-    travel_to(hour(18)) { in_tenant(@padel) { assert_not confirmed.cancellable_by_player? } }
+    in_tenant(@padel) { assert_not rejected.cancellable_by_player? || cancelled.cancellable_by_player? }
+  end
+
+  test "only pending and confirmed requests of upcoming events count as upcoming" do
+    soon = published_event([ @court_1 ])
+    pending = request_spot(soon, @luis)
+
+    in_tenant(@padel) { assert_includes Registration.for_upcoming_events, pending }
+    travel_to hour(21) do
+      in_tenant(@padel) { assert_not_includes Registration.for_upcoming_events, pending }
+    end
   end
 
   test "cancelling the event cancels pending and confirmed registrations but leaves rejected ones" do

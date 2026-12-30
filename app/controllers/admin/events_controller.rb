@@ -2,10 +2,11 @@ module Admin
   # Create, edit, publish and cancel events. Drafts only *plan* units; publishing is what
   # locks them, all or nothing, and fails with the list of what is already taken.
   class EventsController < BaseController
+    require_manager
     DRAFT_PARAMS = [ :kind, :title, :description, :location_id, :starts_at, :ends_at, :capacity_override,
-                     :registration_opens_at, :registration_closes_at, :cancel_until, :host_id, { planned_unit_ids: [] } ].freeze
+                     :registration_opens_at, :registration_closes_at, :host_id, { planned_unit_ids: [] } ].freeze
     PUBLISHED_PARAMS = [ :title, :description, :capacity_override, :registration_opens_at,
-                         :registration_closes_at, :cancel_until, :host_id ].freeze
+                         :registration_closes_at, :host_id ].freeze
 
     before_action :set_event, only: %i[ show edit update destroy publish cancel ]
     before_action :ensure_editable, only: %i[ edit update ]
@@ -85,7 +86,7 @@ module Admin
       def load_form_options
         @locations = Location.order(:name)
         @units = Unit.active.includes(:location).order(:location_id, :position, :name).group_by(&:location)
-        @hosts = User.where(role: %w[ owner admin staff ]).order(:first_name, :last_name)
+        @hosts = User.where(role: %w[ superadmin admin operator ]).order(:first_name, :last_name)
       end
 
       # Status, account and creator are never taken from the form. Once published, the schedule,

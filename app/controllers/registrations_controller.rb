@@ -13,7 +13,8 @@ class RegistrationsController < ApplicationController
 
     if @user.save(context: :registration)
       start_new_session_for @user
-      redirect_to root_path, notice: t("registrations.created", name: @user.first_name)
+      EmailVerificationsMailer.confirm(@user).deliver_later
+      redirect_to root_path, notice: t("registrations.created", name: @user.first_name, email: @user.email_address)
     else
       render :new, status: :unprocessable_entity
     end

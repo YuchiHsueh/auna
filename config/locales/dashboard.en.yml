@@ -1,0 +1,37 @@
+en:
+  layout:
+    dashboard: Schedule
+    dark_mode: Dark mode
+    settings: Settings
+  admin:
+    dashboards:
+      show:
+        title: Schedule
+        day_nav: Change day
+        previous: ← Previous
+        today: Today
+        next: Next →
+        go_to: Go to date
+        go: Go
+        legend: Legend
+        legend_items:
+          open_play: Open play
+          special_class: Special class
+          tournament: Tournament
+          rental: Rental
+          maintenance: Maintenance
+          draft: Draft (not locked)
+          closed: Closed
+        no_units: There are no active units yet.
+        closed_all_day: Closed this day.
+        scroll_region: "%{location} schedule"
+      block:
+        draft: Draft
+        spots: "%{confirmed}/%{capacity} spots"
+        pending:
+          one: "%{count} pending"
+          other: "%{count} pending"
+        kinds:
+          event: Event
+          rental: Rental
+          maintenance: Maintenance

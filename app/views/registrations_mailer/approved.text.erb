@@ -2,15 +2,31 @@
 
 <%= t("registrations_mailer.approved.intro", event: @event.title) %>
 
-<%= render "registrations_mailer/details", registration: @registration, event: @event, zone: @zone, formats: [ :text ] %>
-<% if "approved" == "requested" && @registration.waitlisted? %>
-<%= t("registrations_mailer.requested.waitlist") %>
-
+<%= t("registrations_mailer.approved.event_heading").upcase %>
+<%= t("registrations_mailer.approved.event.title") %>: <%= @event.title %>
+<%= t("registrations_mailer.approved.event.kind") %>: <%= t("event_kinds.#{@event.kind}") %>
+<%= t("registrations_mailer.approved.event.when") %>: <%= event_when(@event, @zone) %>
+<%= t("registrations_mailer.approved.event.where") %>: <%= [ @event.location.name, @event.location.address.presence ].compact.join(", ") %>
+<% if @unit_names.any? %>
+<%= t("registrations_mailer.approved.event.units") %>: <%= @unit_names.to_sentence %>
 <% end %>
-<% if "approved" == "rejected" && @registration.decision_note.present? %>
-<%= t("registrations_mailer.rejected.note", note: @registration.decision_note) %>
-
+<% if @event.host %>
+<%= t("registrations_mailer.approved.event.host") %>: <%= @event.host.full_name %>
 <% end %>
+<% if @event.description.present? %>
+<%= t("registrations_mailer.approved.event.description") %>: <%= @event.description %>
+<% end %>
+
+<%= t("registrations_mailer.approved.reservation_heading").upcase %>
+<%= t("registrations_mailer.approved.reservation.reference") %>: <%= @registration.reference %>
+<%= t("registrations_mailer.approved.reservation.name") %>: <%= @user.full_name %>
+<%= t("registrations_mailer.approved.reservation.spots") %>: <%= @registration.spots %>
+<%= t("registrations_mailer.approved.reservation.status") %>: <%= t("registrations_mailer.approved.reservation.status_value") %>
+<%= t("registrations_mailer.approved.reservation.requested") %>: <%= l(@registration.created_at.in_time_zone(@zone), format: :long) %>
+<%= t("registrations_mailer.approved.reservation.confirmed") %>: <%= l((@registration.decided_at || @registration.updated_at).in_time_zone(@zone), format: :long) %>
+
+<%= t("registrations_mailer.approved.cancel_note") %>
+
 <%= t("registrations_mailer.my_reservations") %>: <%= @reservations_url %>
 
 <%= @account.name %>

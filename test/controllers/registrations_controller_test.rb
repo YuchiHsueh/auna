@@ -54,7 +54,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "create ignores role, account and verification params" do
-    post registration_path, params: { user: valid_params.merge(role: "owner", account_id: accounts(:barber).id, email_verified_at: Time.current) }
+    post registration_path, params: { user: valid_params.merge(role: "superadmin", account_id: accounts(:barber).id, email_verified_at: Time.current) }
 
     user = User.unscoped.find_by!(email_address: "nuevo@example.com")
     assert user.customer?

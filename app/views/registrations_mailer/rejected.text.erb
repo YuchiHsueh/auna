@@ -3,11 +3,7 @@
 <%= t("registrations_mailer.rejected.intro", event: @event.title) %>
 
 <%= render "registrations_mailer/details", registration: @registration, event: @event, zone: @zone, formats: [ :text ] %>
-<% if "rejected" == "requested" && @registration.waitlisted? %>
-<%= t("registrations_mailer.requested.waitlist") %>
-
-<% end %>
-<% if "rejected" == "rejected" && @registration.decision_note.present? %>
+<% if @registration.decision_note.present? %>
 <%= t("registrations_mailer.rejected.note", note: @registration.decision_note) %>
 
 <% end %>

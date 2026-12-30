@@ -1,5 +1,6 @@
 module Admin
   class UnitsController < BaseController
+    require_manager
     before_action :load_options, only: %i[ new create edit update ]
     before_action :set_unit, only: %i[ edit update ]
 

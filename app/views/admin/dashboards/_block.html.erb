@@ -1,0 +1,25 @@
+<%# One thing occupying a unit: an event, a rental or maintenance. %>
+<% event = block.event %>
+<% allocation = block.allocation %>
+<% title = event ? event.title : t("admin.dashboards.block.kinds.#{allocation.kind}") %>
+<% when_text = "#{l(allocation.starts_at.in_time_zone, format: '%H:%M')}–#{l(allocation.ends_at.in_time_zone, format: '%H:%M')}" %>
+<% tone = schedule_block_tone(block) %>
+<% body = capture do %>
+  <span class="block truncate text-xs font-semibold"><%= title %></span>
+  <span class="block truncate text-xs"><%= when_text %></span>
+  <% if block.draft? %>
+    <span class="block truncate text-xs font-medium"><%= t("admin.dashboards.block.draft") %></span>
+  <% elsif event&.registrable_kind? %>
+    <span class="block truncate text-xs"><%= t("admin.dashboards.block.spots", confirmed: block.confirmed, capacity: block.capacity) %></span>
+    <% if block.pending.positive? %>
+      <span class="block truncate text-xs font-medium"><%= t("admin.dashboards.block.pending", count: block.pending) %></span>
+    <% end %>
+  <% end %>
+<% end %>
+<% attrs = { class: "z-10 m-0.5 overflow-hidden rounded-md border px-2 py-1 hover:brightness-95 #{tone}", style: "grid-row: 1; grid-column: #{block.first + 1} / #{block.last + 1}",
+             title: "#{title} · #{when_text}" } %>
+<% if event %>
+  <%= link_to (Current.user.manager? ? admin_event_path(event) : event_path(event)), attrs do %><%= body %><% end %>
+<% else %>
+  <%= tag.div body, **attrs %>
+<% end %>

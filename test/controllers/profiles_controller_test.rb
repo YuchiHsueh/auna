@@ -47,14 +47,14 @@ class ProfilesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "email, role and verification cannot be changed from the profile" do
-    user = users(:padel_customer)
+    user = users(:padel_unverified)
     sign_in_via_form(user)
 
-    patch profile_path, params: { user: { first_name: "Luisito", email_address: "evil@example.com", role: "owner", email_verified_at: Time.current } }
+    patch profile_path, params: { user: { first_name: "Luisito", email_address: "evil@example.com", role: "superadmin", email_verified_at: Time.current } }
 
     user.reload
     assert_equal "Luisito", user.first_name
-    assert_equal "luis@example.com", user.email_address
+    assert_equal "una@example.com", user.email_address
     assert user.customer?
     assert_not user.email_verified?
   end

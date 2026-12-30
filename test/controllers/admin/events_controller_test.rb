@@ -364,4 +364,31 @@ class Admin::EventsControllerTest < ActionDispatch::IntegrationTest
     assert_select "p[role=alert]", /Court 1/
     assert_select "button", text: "Publicar"
   end
+
+
+  test "operators cannot create, publish or cancel events; admins can" do
+    draft = draft_event([ units(:court_1) ], from: 10, to: 12, day: 14)
+    sign_in_via_form(users(:padel_operator))
+
+    get admin_events_path
+    assert_redirected_to root_path
+    get new_admin_event_path
+    assert_redirected_to root_path
+    assert_no_difference -> { Event.unscoped.count } do
+      post admin_events_path, params: { event: event_params }
+    end
+    post publish_admin_event_path(draft)
+    assert Event.unscoped.find(draft.id).draft?
+
+    delete session_path
+    sign_in_via_form(users(:padel_admin))
+    post publish_admin_event_path(draft)
+    assert Event.unscoped.find(draft.id).published?
+  end
+
+  test "operators can host an event" do
+    sign_in_via_form(@owner)
+    post admin_events_path, params: { event: event_params(host_id: users(:padel_operator).id), commit_action: "draft" }
+    assert_equal users(:padel_operator).id, last_event.host_id
+  end
 end

@@ -35,8 +35,6 @@ en:
           attributes:
             registration_closes_at:
               on_or_before_start: must be before the event starts
-            cancel_until:
-              on_or_before_start: must be before the event starts
             starts_at:
               frozen: cannot be changed once the event is published
             ends_at:

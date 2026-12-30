@@ -37,6 +37,26 @@ module ApplicationHelper
 
   # Requests waiting for a manager, for events that have not finished. Shown in the admin nav.
   def pending_approvals_count
-    @pending_approvals_count ||= Registration.pending.joins(:event).where("events.ends_at > ?", Time.current).count
+    @pending_approvals_count ||= Registration.pending.for_upcoming_events.count
+  end
+
+  # Colors for what occupies a unit on the schedule: by kind, drafts dashed.
+  def schedule_block_tone(block)
+    return "border-2 border-dashed border-amber-500 bg-amber-50 text-amber-900" if block.draft?
+
+    case block.allocation.kind
+    when "rental" then "border-indigo-300 bg-indigo-100 text-indigo-900"
+    when "maintenance" then "border-slate-400 bg-slate-300 text-slate-800"
+    else
+      { "tournament" => "border-violet-300 bg-violet-100 text-violet-900",
+        "special_class" => "border-sky-300 bg-sky-100 text-sky-900" }.fetch(block.event.kind, "border-emerald-300 bg-emerald-100 text-emerald-900")
+    end
+  end
+
+  def schedule_legend
+    [ [ "border-emerald-300 bg-emerald-100", :open_play ], [ "border-sky-300 bg-sky-100", :special_class ],
+      [ "border-violet-300 bg-violet-100", :tournament ], [ "border-indigo-300 bg-indigo-100", :rental ],
+      [ "border-slate-400 bg-slate-300", :maintenance ], [ "border-2 border-dashed border-amber-500 bg-amber-50", :draft ],
+      [ "border-slate-300 bg-slate-200", :closed ] ]
   end
 end

@@ -1,0 +1,39 @@
+en:
+  email_verifications:
+    banner: "Confirm your email (%{email}) to be able to request spots. We sent you a link."
+    resend: Resend confirmation email
+    needed_title: Confirm your email
+    needed_text: "To request a spot, first confirm %{email}. Check your inbox or ask for a new link."
+    show:
+      title: Confirm email
+      intro: "Confirm that %{email} is your email."
+      button: Confirm my email
+      note: This link works once and expires in 2 days.
+    invalid:
+      title: This link no longer works
+      text: It expired, was already used, or is not valid. Ask for a new one and use the latest email.
+      resend: Send me a new link
+      sign_in: Sign in
+      already_title: Your email is already confirmed
+      already_text: There is nothing else to do.
+      home: Go home
+    update:
+      verified: "Done! Your email is confirmed."
+    create:
+      sent: "We sent a new link to %{email}."
+      already: Your email is already confirmed.
+  email_verifications_mailer:
+    confirm:
+      subject: "Confirm your email at %{account}"
+      intro: "Thanks for signing up at %{account}. Confirm that this email is yours with the link below:"
+      button: Confirm my email
+      expires: The link works once and expires in 2 days.
+      ignore: If you did not create this account, ignore this message.
+  reservations:
+    create:
+      unverified: Confirm your email to request a spot. We sent you a link.
+  admin:
+    registrations:
+      player:
+        verified: verified
+        unverified: unverified

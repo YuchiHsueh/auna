@@ -108,4 +108,39 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     get event_path(foreign)
     assert_response :not_found
   end
+
+
+  # --- the confirmed list ------------------------------------------------------------------
+
+  test "anyone, even signed out, sees who is confirmed, by first name and last initial" do
+    event = published_event([ units(:court_1) ], capacity_override: 6)
+    approved_spot(event, users(:padel_customer), spots: 2)
+    approved_spot(event, users(:padel_shared))
+    request_spot(event, users(:padel_incomplete)) # pending: not listed
+
+    get event_path(event)
+
+    assert_select "h2", /Jugadores confirmados \(3\)/
+    assert_select "li", text: /Luis P\./
+    assert_select "li", text: /Sam S\./
+    assert_select "li", text: /2 lugares/
+    assert_select "li", text: /Gala/, count: 0
+  end
+
+  test "the confirmed list shows only public data and no rejected or cancelled players" do
+    event = published_event([ units(:court_1) ])
+    approved_spot(event, users(:padel_customer))
+    rejected = request_spot(event, users(:padel_shared))
+    in_tenant(@padel) { rejected.reject!(by: users(:padel_owner)) }
+
+    get event_path(event)
+
+    assert_no_match(/Player\b|luis@example|\+51999000002|10000002|Shared/, response.body.gsub(/Luis P\./, ""))
+    assert_select "li", text: /Sam/, count: 0
+  end
+
+  test "an event with nobody confirmed says so" do
+    get event_path(published_event([ units(:court_1) ]))
+    assert_select "p", /Todavía no hay jugadores confirmados/
+  end
 end
